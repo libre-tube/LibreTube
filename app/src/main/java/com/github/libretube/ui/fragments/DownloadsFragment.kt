@@ -84,7 +84,6 @@ sealed class DownloadSortingOrder(
     val ordinal: Int,
 ) : BottomSheetItem(
     title = BottomSheetItemTitle.StringResource(titleStringRes),
-    id = Id.DSortOrdinal(ordinal),
     drawable = drawableRes,
 ), Parcelable {
     companion object {

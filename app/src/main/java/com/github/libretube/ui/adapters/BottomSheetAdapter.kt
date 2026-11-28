@@ -11,7 +11,7 @@ import com.github.libretube.ui.extensions.setDrawables
 import com.github.libretube.ui.viewholders.BottomSheetViewHolder
 
 class BottomSheetAdapter(
-    private val listener: (id: BottomSheetItem.Id) -> Unit
+    private val listener: (id: Int) -> Unit
 ) : ListAdapter<BottomSheetItem, BottomSheetViewHolder>(
     DiffUtilItemCallback()
 ) {

@@ -12,7 +12,6 @@ import com.github.libretube.R
 import com.github.libretube.databinding.BottomSheetBinding
 import com.github.libretube.extensions.dpToPx
 import com.github.libretube.obj.bottomsheetitem.BottomSheetItem
-import com.github.libretube.obj.bottomsheetitem.BottomSheetItem.Id
 import com.github.libretube.obj.bottomsheetitem.BottomSheetItemTitle
 import com.github.libretube.ui.adapters.BottomSheetAdapter
 import com.github.libretube.ui.extensions.onSystemInsets
@@ -23,7 +22,7 @@ open class BaseBottomSheet(@LayoutRes layoutResId: Int = R.layout.bottom_sheet) 
 
     private var title: String? = null
     private lateinit var items: List<BottomSheetItem>
-    private lateinit var listener: (id: Id) -> Unit
+    private lateinit var listener: (id: Int) -> Unit
 
     private lateinit var adapter: BottomSheetAdapter
 
@@ -63,7 +62,7 @@ open class BaseBottomSheet(@LayoutRes layoutResId: Int = R.layout.bottom_sheet) 
 
     fun setItems(
         items: List<BottomSheetItem>,
-        listener: (suspend (id: Id) -> Unit)?
+        listener: (suspend (id: Int) -> Unit)?
     ) = apply {
         this.items = items
 
@@ -93,11 +92,13 @@ open class BaseBottomSheet(@LayoutRes layoutResId: Int = R.layout.bottom_sheet) 
         setItems(titles.mapIndexed { idx, it ->
             BottomSheetItem(
                 BottomSheetItemTitle.Text(it),
-                id = Id.SimpleItem(idx),
+                // there is no guarantee that simpleItems' titles are all unique, so
+                // it is safer to use the position index instead of a title hash for the `id`.
+                id = idx,
                 isSelected = it == preselectedItem
             )
         }, listener = { id ->
-            listener?.invoke((id as Id.SimpleItem).index)}
+            listener?.invoke(id)}
         )
     }
 
