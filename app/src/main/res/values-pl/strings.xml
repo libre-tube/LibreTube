@@ -104,7 +104,7 @@
     <string name="app_uptodate">Uruchomiona jest najnowsza wersja.</string>
     <string name="appearance_summary">Dostosuj aplikację do swoich potrzeb</string>
     <string name="shareTo">Udostępnij link do</string>
-    <string name="instance_summary">Piped, logowanie i konto</string>
+    <string name="instance_summary">Synchronizacja danych, konto i historia</string>
     <string name="instance_api_url">Link do interfejsu API instancji</string>
     <string name="addInstance">Dodaj instancję</string>
     <string name="empty_instance">Wpisz nazwę i adres URL interfejsu API.</string>
@@ -137,7 +137,7 @@
     <string name="deleteAccount">Usuń konto</string>
     <string name="deleteAccount_summary">Usuń konto Piped</string>
     <string name="restore">Przywróć kopię zapasową</string>
-    <string name="require_restart_message">Naciśnij „OK”, aby zastosować zmiany. Aplikacja zostanie zrestartowana.</string>
+    <string name="require_restart_message">Zrestartuj aplikację aby zastosować zmiany.</string>
     <string name="notifications">Powiadomienia</string>
     <string name="notify_new_streams">Pokaż powiadomienia o nowych transmisjach</string>
     <string name="notify_new_streams_summary">Wyświetlaj powiadomienia o nowych treściach od twórców, których śledzisz</string>
@@ -185,7 +185,7 @@
     <string name="data_saver_mode">Tryb oszczędzania danych</string>
     <string name="data_saver_mode_summary">Pomiń miniatury i inne obrazy</string>
     <string name="search_history_summary">Zapamiętaj wyszukiwania</string>
-    <string name="watch_history_summary">Przechowuj lokalnie historię obejrzanych filmów</string>
+    <string name="watch_history_summary">Przechowuj historię obejrzanych filmów</string>
     <string name="history_summary">Ostatnio obejrzane i wyszukiwane</string>
     <string name="watch_positions_title">Zapamiętane pozycje odtwarzania</string>
     <string name="reset_watch_positions">Zresetuj</string>
@@ -381,8 +381,8 @@
     <string name="stop">Zatrzymaj</string>
     <string name="screen_orientation">Orientacja ekranu</string>
     <string name="chapters_videoHighlight">Wyróżnienie Filmu</string>
-    <string name="descriptive_audio_track">Audiodeskrypcjyjna</string>
-    <string name="default_or_unknown_audio_track">domyślna lub nieznana</string>
+    <string name="descriptive_audio_track">Audiodeskrypcja</string>
+    <string name="default_or_unknown_audio_track">Domyślna</string>
     <string name="dubbed_audio_track">dubbing</string>
     <string name="sort_by">Sortuj według</string>
     <string name="player_channel_description">Pokaż powiadomienie podczas odtwarzania</string>
@@ -393,7 +393,7 @@
     <string name="visibility_unlisted">Niepubliczny</string>
     <string name="unknown_or_no_audio">Domyślna albo brak dźwięku</string>
     <string name="remove_watched_videos">Usuń obejrzane filmy</string>
-    <string name="original_or_main_audio_track">orginalna lub główna</string>
+    <string name="original_or_main_audio_track">Oryginał</string>
     <string name="continue_watching">Kontynuuj oglądanie</string>
     <string name="auto_generated">automatycznie generowane</string>
     <string name="tooltip_repeat">Powtórz ponownie</string>
@@ -529,4 +529,44 @@
         <item quantity="many">Pozostało %d minut</item>
         <item quantity="other">Pozostało %d minut</item>
     </plurals>
+    <string name="show_updates_summary">Sprawdzaj aktualizacje automatycznie zawsze gdy aplikacja jest uruchomiona.</string>
+    <string name="channel_sort_latest">Ostatnie</string>
+    <string name="channel_sort_popular">Popularne</string>
+    <string name="channel_sort_oldest">Najstarsze</string>
+    <string name="sort_channel">Nazwa kanału</string>
+    <string name="sort_size">Rozmiar</string>
+    <string name="courses">Kursy</string>
+    <string name="ungrouped_channels">Niepogrupowane</string>
+    <string name="welcome">Witamy w LibreTube! Aby rozpocząć, wybierz tryb synchronizacji poniżej aby móc synchronizować dane użytkownika między urządzeniami.</string>
+    <string name="choose_instance">Najpierw wybiesz i stancję!</string>
+    <string name="load_data_from">Załaduj dane z YouTube</string>
+    <string name="load_data_from_local">Bezpośrednio z YouTube</string>
+    <string name="load_data_from_piped">przez Piped (przestarzałe)</string>
+    <string name="libretube_sync_server">Serwer synchronizacji LibreTube</string>
+    <string name="data_synchronization">Synchronizacja danych</string>
+    <string name="sync_server_type">Synchronizuj dane użytkownika (subskrypcje, listy odtwarzania) przez</string>
+    <string name="sync_server_url">URL serwera synchronizacji LibreTube</string>
+    <string name="export">Eksportuj</string>
+    <string name="exporting">Eksportowanie w trakcie…</string>
+    <string name="account">Konto</string>
+    <string name="long_press_fast_forward_summary">Odtwarzaj wideo z podwójną prędkością podczas stukiwania i przytrzymywania ekranu.</string>
+    <string name="resume_all">Wznów pobieranie</string>
+    <string name="missing_auth_falling_back">Użytkownik niezalogowany. Synchronizacja danych została wyłączona.</string>
+    <string name="sync_type_summary_none">Przechowuj wszystkie dane użytkowników offline w aplikacji. Oznacza to, że nie możesz synchronizować danych między urządzeniami, ale może to być właściwy wybór, jeśli używasz tylko jednego urządzenia lub nie zależy ci na synchronizacji między urządzeniami.</string>
+    <string name="switch_sync_type_warning">Jeśli poprzednio używałeś innego sposobu synchronizacji, wykonaj pierwsze kopię zapasową swoich subskrypcji i list odtwarzań. Następnie możesz zmienić typ synchronizacji w ustawieniach instancji i zaimportować dane z kopii zapasowej.</string>
+    <string name="oidc_login">Kontynuuj z OIDC</string>
+    <string name="already_downloaded">Już pobrałeś to wideo!</string>
+    <string name="comment_verified">Zweryfikowano</string>
+    <string name="comment_pinned">Przypięte</string>
+    <string name="ungrouped_channels_with_count">Niepogrupowane (%1$d)</string>
+    <string name="choose_instance_long">Proszę wybrać instancję Piped do użycia poniżej. Instancja Piped będzie pośrednikiem między Tobą a YouTube. Te instancje znajdują się w różnych lokalizacjach fizycznych – oznaczonych flagami kraju. Instancje fizycznie bliżej Ciebie prawdopodobnie są szybsze niż te, które nie są. Możesz w każdej chwili zmienić instancję używaną w ustawieniach.</string>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%d minuta</item>
+        <item quantity="few">%d minuty</item>
+        <item quantity="many">%d minut</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <string name="long_press_fast_forward">Przewiń do przodu przy długim naciśnięciu</string>
+    <string name="sync_type_summary_libretube">Przechowuj dane playlist i subskrypcji na serwerze synchronizacji LibreTube (%1$s). Pozwala to na zalogowanie się na swoje konto na dowolnym innym urządzeniu, aby mieć dostęp do subskrypcji i playlist. Zastrzeżenie dotyczące prywatności: Dane użytkowników są pseudonimizowane po stronie serwera, ale nie szyfrowane end-to-end. Z wyboru możesz także hostować własną wersję serwera, ale zazwyczaj oficjalny serwer powinien wystarczyć.</string>
+    <string name="sync_type_summary_piped">Tylko eksperci, wycofane: \nPrzechowuj dane o playlistach i subskrypcjach na Piped (%1$s). Ponieważ Piped nie ma już publicznych instancji, musisz hostować własną instancję Piped.</string>
 </resources>
