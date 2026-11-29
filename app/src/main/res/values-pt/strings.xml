@@ -563,4 +563,7 @@
     <string name="sync_type_summary_libretube">Guardar listas de reprodução e subscrições no servidor LibreTube (%1$s). Desta forma, pode iniciar sessão na sua conta em qualquer dispositivo e ter acesso aos seus dados online. Aviso sobre privacidade: os dados do utilizador serão mantidos anónimos no servidor, mas não possuem criptografia ponta a ponta. Se preferir, também pode utilizar o seu próprio servidor mas, geralmente, o servidor oficial é suficiente.</string>
     <string name="sync_type_summary_piped">Apenas para utilizadores avançados (recurso descontinuado):\nGuardar listas de reprodução e subscrições em Piped (%1$s). Como Piped já não possui instâncias públicas, terá que criar a sua própria instância.</string>
     <string name="switch_sync_type_warning">Se, anteriormente, utilizou um método de sincronização diferente, crie um backup das suas listas de reprodução e subscrições. Poderá, depois, alterar o tipo de sincronização nas definições da instância e importar o seu backup.</string>
+    <string name="channel_sort_latest">Mais recente</string>
+    <string name="channel_sort_popular">Populares</string>
+    <string name="channel_sort_oldest">Mais antigo</string>
 </resources>
