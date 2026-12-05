@@ -34,7 +34,8 @@ object DatabaseHelper {
         }
 
     fun isVideoWatched(positionMillis: Long, durationSeconds: Long?): Boolean {
-        if (durationSeconds == null) return false
+        if (positionMillis == Long.MAX_VALUE) return true
+        if (durationSeconds == null || durationSeconds <= 0L) return false
 
         val progress = positionMillis / 1000
 

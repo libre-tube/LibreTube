@@ -258,7 +258,8 @@ class LocalUserDataRepository : UserDataRepository {
             cursor = cursor as? Long ?: Long.MAX_VALUE,
             watched = watchedState.isWatched,
             absoluteWatchedThresholdSeconds = ABSOLUTE_WATCHED_THRESHOLD,
-            relativeWatchedThreshold = RELATIVE_WATCHED_THRESHOLD
+            relativeWatchedThreshold = RELATIVE_WATCHED_THRESHOLD,
+            manuallyWatchedPosition = Long.MAX_VALUE
         )
 
         val nextCursor = rows.lastOrNull()?.rowId?.minus(1)?.takeIf { rows.size == pageSize }

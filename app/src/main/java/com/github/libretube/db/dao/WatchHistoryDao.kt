@@ -43,9 +43,14 @@ interface WatchHistoryDao {
         WHERE h.rowid <= :cursor AND (
             :watched IS NULL OR (
                 p.position IS NOT NULL
-                AND h.duration IS NOT NULL
-                AND h.duration - p.position / 1000 <= :absoluteWatchedThresholdSeconds
-                AND p.position / 1000 >= :relativeWatchedThreshold * h.duration
+                AND (
+                    p.position = :manuallyWatchedPosition
+                    OR (
+                        h.duration IS NOT NULL
+                        AND h.duration - p.position / 1000 <= :absoluteWatchedThresholdSeconds
+                        AND p.position / 1000 >= :relativeWatchedThreshold * h.duration
+                    )
+                )
             ) = :watched
         )
         ORDER BY h.rowid DESC
@@ -57,7 +62,8 @@ interface WatchHistoryDao {
         cursor: Long,
         watched: Boolean?,
         absoluteWatchedThresholdSeconds: Float,
-        relativeWatchedThreshold: Float
+        relativeWatchedThreshold: Float,
+        manuallyWatchedPosition: Long
     ): List<WatchHistoryRow>
 
     @Query("SELECT COUNT(videoId) FROM watchHistoryItem")
