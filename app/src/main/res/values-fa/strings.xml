@@ -543,4 +543,7 @@
     <string name="already_downloaded">دارید این ویدیو را بار می‌گیرید!</string>
     <string name="sync_server_type">هم‌گام سازی داده‌های کاربری (اشتراک‌ها، سیاهه‌های پخش) با</string>
     <string name="missing_auth_falling_back">وارد نشده. هم‌گام سازی داده‌های خاموش شده.</string>
+    <string name="channel_sort_latest">تازه ترین</string>
+    <string name="channel_sort_popular">محبوب</string>
+    <string name="courses">دوره‌ها</string>
 </resources>
