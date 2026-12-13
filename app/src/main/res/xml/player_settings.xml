@@ -149,6 +149,13 @@
             app:title="@string/buffering_goal" />
 
         <SwitchPreferenceCompat
+            android:icon="@drawable/ic_call"
+            app:defaultValue="false"
+            app:key="playback_during_call"
+            app:summary="@string/playback_during_call_summary"
+            app:title="@string/playback_during_call" />
+
+        <SwitchPreferenceCompat
             android:defaultValue="false"
             android:icon="@drawable/ic_headphones"
             android:summary="@string/alternative_pip_controls_summary"

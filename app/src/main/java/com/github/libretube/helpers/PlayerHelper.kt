@@ -486,6 +486,7 @@ object PlayerHelper {
             .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
             .build()
 
+        val handleAudioFocus = !PreferenceHelper.getBoolean(PreferenceKeys.ALLOW_PLAYBACK_DURING_CALL, false)
         return ExoPlayer.Builder(context)
             .setUsePlatformDiagnostics(false)
             .setRenderersFactory(createRendererFactory(context))
@@ -493,7 +494,7 @@ object PlayerHelper {
             .setTrackSelector(trackSelector)
             .setHandleAudioBecomingNoisy(true)
             .setLoadControl(getLoadControl())
-            .setAudioAttributes(audioAttributes, true)
+            .setAudioAttributes(audioAttributes, handleAudioFocus)
             .build()
             .apply {
                 loadPlaybackParams()

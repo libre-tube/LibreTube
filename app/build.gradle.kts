@@ -186,6 +186,7 @@ dependencies {
 
     /* Testing */
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }
 
 //TODO: exclude from release protobuf

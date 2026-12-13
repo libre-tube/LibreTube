@@ -86,6 +86,10 @@ object BackupHelper {
 
             // decide for each preference which type it is and save it to the preferences
             preferences.forEach { (key, jsonValue) ->
+                if (key == PreferenceKeys.ALLOW_PLAYBACK_DURING_CALL) {
+                    putBoolean(key, jsonValue.content.trim().toBoolean())
+                    return@forEach
+                }
                 val value = if (jsonValue.isString) {
                     jsonValue.content
                 } else {

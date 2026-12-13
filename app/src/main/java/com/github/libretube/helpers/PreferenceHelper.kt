@@ -152,7 +152,6 @@ object PreferenceHelper {
         },
         PreferenceMigration(8, 9) {
             remove("label_visibility")
-            remove("playback_during_call")
             remove("behavior_when_minimized")
             remove("show_stream_thumbnails")
             remove("watch_history_size")
@@ -186,6 +185,12 @@ object PreferenceHelper {
             putInt(PreferenceKeys.PREFERENCE_VERSION, currentPrefVersion)
         }
 
+        // A backup or a newer debug build can already have a higher preference version.
+        val key = PreferenceKeys.ALLOW_PLAYBACK_DURING_CALL
+        val stored = settings.all[key]
+        if (stored != null && stored !is Boolean) {
+            putBoolean(key, (stored as? String)?.trim().toBoolean())
+        }
     }
 
     fun putString(key: String, value: String) {
