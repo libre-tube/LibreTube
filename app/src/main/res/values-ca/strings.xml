@@ -180,7 +180,7 @@
     <string name="open_copied">Obre</string>
     <string name="rich_caption_rendering_summary">Renderitza subtítols web per a obtenir una experiència més rica i personalitzada</string>
     <string name="chapters">Capítols</string>
-    <string name="resume">Continua</string>
+    <string name="resume">Reprèn</string>
     <string name="audio_video">Àudio i vídeo</string>
     <string name="repeat_mode_current">Actual</string>
     <string name="data_saver_mode">Mode d\'estalvi de dades</string>
@@ -544,7 +544,7 @@
     <string name="long_press_fast_forward">Avança ràpidament en prémer llarg</string>
     <string name="long_press_fast_forward_summary">Reprodueix vídeo a doble velocitat mentre toqueu i manteniu premuda la pantalla.</string>
     <string name="welcome">Benvingut al LibreTube! Per començar, seleccioneu un mode de sincronització a continuació per a decidir si sincronitzar les dades de l\'usuari entre dispositius.</string>
-    <string name="load_data_from">Carrega les dades de YouTube de:</string>
+    <string name="load_data_from">Carrega les dades de YouTube de</string>
     <string name="load_data_from_local">Directament des de YouTube</string>
     <string name="load_data_from_piped">via Piped (obsolet)</string>
     <string name="libretube_sync_server">Servidor de sincronització del LibreTube</string>
@@ -564,4 +564,6 @@
     <string name="channel_sort_popular">Popular</string>
     <string name="channel_sort_oldest">El més antic</string>
     <string name="channel_sort_latest">El més nou</string>
+    <string name="choose_instance">Trieu abans una instància.</string>
+    <string name="choose_instance_long">Trieu una instància del Piped per a utilitzar a sota. La instància del Piped actuarà com a intermediària entre vós i YouTube. Aquestes instàncies s\'ubiquen en diferents llocs físics, indicats per la bandera del seu país. Les instàncies físicament properes a vós solen ser més ràpides que les instàncies que no ho són. Podeu canviar la instància que feu servir en qualsevol moment en la configuració.</string>
 </resources>
