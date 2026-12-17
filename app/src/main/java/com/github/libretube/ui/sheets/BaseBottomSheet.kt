@@ -22,7 +22,7 @@ open class BaseBottomSheet(@LayoutRes layoutResId: Int = R.layout.bottom_sheet) 
 
     private var title: String? = null
     private lateinit var items: List<BottomSheetItem>
-    private lateinit var listener: (index: Int) -> Unit
+    private lateinit var listener: (id: Int) -> Unit
 
     private lateinit var adapter: BottomSheetAdapter
 
@@ -62,17 +62,17 @@ open class BaseBottomSheet(@LayoutRes layoutResId: Int = R.layout.bottom_sheet) 
 
     fun setItems(
         items: List<BottomSheetItem>,
-        listener: (suspend (index: Int) -> Unit)?
+        listener: (suspend (id: Int) -> Unit)?
     ) = apply {
         this.items = items
 
         // if the caller calls `setItems` while the sheet is already visible, update the existing list
         if (::adapter.isInitialized) adapter.submitList(items)
 
-        this.listener = { index ->
+        this.listener = { id ->
             lifecycleScope.launch {
                 dialog?.hide()
-                listener?.invoke(index)
+                listener?.invoke(id)
                 runCatching {
                     if (autoDismiss) dismiss()
                 }
@@ -89,12 +89,17 @@ open class BaseBottomSheet(@LayoutRes layoutResId: Int = R.layout.bottom_sheet) 
         preselectedItem: String? = null,
         listener: (suspend (index: Int) -> Unit)?
     ) = apply {
-        setItems(titles.map {
+        setItems(titles.mapIndexed { idx, it ->
             BottomSheetItem(
                 BottomSheetItemTitle.Text(it),
+                // there is no guarantee that simpleItems' titles are all unique, so
+                // it is safer to use the position index instead of a title hash for the `id`.
+                id = idx,
                 isSelected = it == preselectedItem
             )
-        }, listener = listener)
+        }, listener = { id ->
+            listener?.invoke(id)}
+        )
     }
 
     companion object {

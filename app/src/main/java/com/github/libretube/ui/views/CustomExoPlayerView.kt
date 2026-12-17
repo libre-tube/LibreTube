@@ -591,11 +591,11 @@ class CustomExoPlayerView(
             R.drawable.ic_repeat,
             {
                 when (PlayingQueue.repeatMode) {
-                    Player.REPEAT_MODE_OFF -> context.getString(R.string.repeat_mode_none)
-                    Player.REPEAT_MODE_ONE -> context.getString(R.string.repeat_mode_current)
-                    Player.REPEAT_MODE_ALL -> context.getString(R.string.repeat_mode_all)
-                    else -> throw IllegalArgumentException()
-                }.let(BottomSheetItemTitle::Text)
+                Player.REPEAT_MODE_OFF -> context.getString(R.string.repeat_mode_none)
+                Player.REPEAT_MODE_ONE -> context.getString(R.string.repeat_mode_current)
+                Player.REPEAT_MODE_ALL -> context.getString(R.string.repeat_mode_all)
+                else -> throw IllegalArgumentException()
+            }.let(BottomSheetItemTitle::Text)
             }
         ) {
             onRepeatModeClicked()
@@ -913,8 +913,8 @@ class CustomExoPlayerView(
 
     override fun onResizeModeClicked() {
         // switching between original aspect ratio (black bars) and zoomed to fill device screen
-        BaseBottomSheet().setItems(resizeModes) { index ->
-            resizeMode = resizeModes[index].aspectRatioKey
+        BaseBottomSheet().setItems(resizeModes) { id ->
+            resizeMode = resizeModes.first { it.id == id }.aspectRatioKey
         }
             .show(supportFragmentManager)
     }
@@ -934,12 +934,13 @@ class CustomExoPlayerView(
                 PlayerHelper.repeatModes.map { option ->
                     BottomSheetItem(
                         title = option.title,
+                        id = option.id,
                         drawable = option.drawable,
                         isSelected = currentlySelectedOption == option,
                     )
                 }
-            ) { index ->
-                PlayingQueue.repeatMode = PlayerHelper.repeatModes[index].playerModeKey
+            ) { id ->
+                PlayingQueue.repeatMode = PlayerHelper.repeatModes.first { it.id == id }.playerModeKey
             }
             .show(supportFragmentManager)
     }
