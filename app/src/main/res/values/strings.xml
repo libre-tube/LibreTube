@@ -287,6 +287,13 @@
     <string name="renamePlaylist">Rename playlist</string>
     <string name="wifi">Wi-Fi</string>
     <string name="mobile_data">Mobile data</string>
+    <string name="feed_max_age">Maximum feed age</string>
+    <string name="feed_max_age_summary">Videos older than this are removed from the subscription feed. Only applies to local feed extraction.</string>
+    <string name="feed_max_age_30">30 days</string>
+    <string name="feed_max_age_60">60 days</string>
+    <string name="feed_max_age_90">90 days</string>
+    <string name="feed_max_age_180">180 days</string>
+    <string name="feed_max_age_365">1 year</string>
     <string name="new_videos_badge">Indicator for new videos</string>
     <string name="new_videos_badge_summary">Show a badge with the amount of new videos if there are some</string>
     <string name="skip_segment">Skip segment</string>

@@ -196,6 +196,22 @@
         <item>alphabetic_reversed</item>
     </string-array>
 
+    <string-array name="feedMaxAgeOptions">
+        <item>@string/feed_max_age_30</item>
+        <item>@string/feed_max_age_60</item>
+        <item>@string/feed_max_age_90</item>
+        <item>@string/feed_max_age_180</item>
+        <item>@string/feed_max_age_365</item>
+    </string-array>
+
+    <string-array name="feedMaxAgeValues">
+        <item>30</item>
+        <item>60</item>
+        <item>90</item>
+        <item>180</item>
+        <item>365</item>
+    </string-array>
+
     <string-array name="dataSaverModeOptions">
         <item>@string/disabled</item>
         <item>@string/network_metered</item>

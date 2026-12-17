@@ -53,7 +53,7 @@ class LocalFeedRepository : FeedRepository {
         onProgressUpdate: (FeedProgress) -> Unit
     ): List<StreamItem> {
         val nowMillis = Instant.now().toEpochMilli()
-        val minimumDateMillis = nowMillis - Duration.ofDays(MAX_FEED_AGE_DAYS).toMillis()
+        val minimumDateMillis = nowMillis - Duration.ofDays(maxFeedAgeDays()).toMillis()
 
         val channelIdsToRefresh = when (refresh) {
             is FeedRefresh.All -> {
@@ -208,6 +208,10 @@ class LocalFeedRepository : FeedRepository {
          */
         val CHANNEL_BATCH_DELAY = (500L..1500L)
 
-        private const val MAX_FEED_AGE_DAYS = 30L // 30 days
+        private const val DEFAULT_MAX_FEED_AGE_DAYS = 30L
+
+        private fun maxFeedAgeDays() = PreferenceHelper
+            .getString(PreferenceKeys.FEED_MAX_AGE_DAYS, DEFAULT_MAX_FEED_AGE_DAYS.toString())
+            .toLongOrNull() ?: DEFAULT_MAX_FEED_AGE_DAYS
     }
 }

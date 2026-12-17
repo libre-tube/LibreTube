@@ -81,6 +81,15 @@
             app:key="data_saver_mode_key"
             app:title="@string/data_saver_mode" />
 
+        <ListPreference
+            android:defaultValue="30"
+            android:entries="@array/feedMaxAgeOptions"
+            android:entryValues="@array/feedMaxAgeValues"
+            android:icon="@drawable/ic_time_outlined"
+            android:summary="@string/feed_max_age_summary"
+            app:key="feed_max_age_days"
+            app:title="@string/feed_max_age" />
+
         <SwitchPreferenceCompat
             android:icon="@drawable/ic_badge"
             android:summary="@string/new_videos_badge_summary"
