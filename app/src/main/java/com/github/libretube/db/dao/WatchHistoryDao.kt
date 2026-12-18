@@ -43,9 +43,9 @@ interface WatchHistoryDao {
         WHERE h.rowid <= :cursor AND (
             :watched IS NULL OR (
                 p.position IS NOT NULL
-+               AND(h.duration IS NULL 
+                AND(h.duration IS NULL 
                 OR(h.duration - p.position / 1000 <= :absoluteWatchedThresholdSeconds
-+               AND p.position / 1000 >= :relativeWatchedThreshold * h.duration)
+                AND p.position / 1000 >= :relativeWatchedThreshold * h.duration)
             ) = :watched
         )
         ORDER BY h.rowid DESC
