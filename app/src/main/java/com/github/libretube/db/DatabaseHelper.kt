@@ -27,7 +27,7 @@ object DatabaseHelper {
     }.getOrNull()?.metadata?.positionMillis
         ?: Database.watchPositionDao().findById(videoId)?.position
 
-    suspend fun isVideoWatched(videoId: String, duration: Long): Boolean =
+    suspend fun isVideoWatched(videoId: String, duration: Long?): Boolean =
         withContext(Dispatchers.IO) {
             val position = getWatchPosition(videoId) ?: return@withContext false
 
@@ -35,7 +35,9 @@ object DatabaseHelper {
         }
 
     fun isVideoWatched(positionMillis: Long, durationSeconds: Long?): Boolean {
-        if (durationSeconds == null) return false
+        if (durationSeconds == null || durationSeconds <= 0L) {
+            return positionMillis == Long.MAX_VALUE
+        }
 
         val progress = positionMillis / 1000
 
@@ -44,7 +46,7 @@ object DatabaseHelper {
 
     suspend fun filterUnwatched(streams: List<StreamItem>): List<StreamItem> {
         return streams.filter {
-            !isVideoWatched(it.url.orEmpty().toID(), it.duration ?: 0)
+            !isVideoWatched(it.url.orEmpty().toID(), it.duration)
         }
     }
 

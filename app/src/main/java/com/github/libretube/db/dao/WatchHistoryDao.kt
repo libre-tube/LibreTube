@@ -20,7 +20,7 @@ data class WatchHistoryRow(
         return WatchHistoryEntry(
             metadata = WatchHistoryEntryMetadata(
                 videoId = item.videoId,
-                finished = watchPosition?.let { DatabaseHelper.isVideoWatched(it, item.duration ?: 0) }
+                finished = watchPosition?.let { DatabaseHelper.isVideoWatched(it, item.duration) }
                     ?: false,
                 addedDate = -1,
                 positionMillis = watchPosition,
@@ -44,8 +44,13 @@ interface WatchHistoryDao {
             :watched IS NULL OR (
                 p.position IS NOT NULL
                 AND (
-                    h.duration IS NULL
+                    (
+                        (h.duration IS NULL OR h.duration <= 0)
+                        AND p.position = 9223372036854775807
+                    )
                     OR (
+                        h.duration > 0
+                        AND
                         h.duration - p.position / 1000 <= :absoluteWatchedThresholdSeconds
                         AND p.position / 1000 >= :relativeWatchedThreshold * h.duration
                     )
