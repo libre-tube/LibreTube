@@ -832,18 +832,20 @@ object PlayerHelper {
     }
 
     fun saveWatchPosition(player: Player, videoId: String) {
-        if (player.duration == C.TIME_UNSET || player.currentPosition in listOf(0L, C.TIME_UNSET)) {
+        val isCompleted = player.playbackState == Player.STATE_ENDED
+        if (!isCompleted &&
+            (player.duration == C.TIME_UNSET || player.currentPosition in listOf(0L, C.TIME_UNSET))
+        ) {
             return
         }
 
+        val position = if (isCompleted) Long.MAX_VALUE else player.currentPosition
+        val duration = player.duration.takeUnless { it == C.TIME_UNSET }?.div(1000)
         val watchHistoryEntry = WatchHistoryEntryMetadata(
             videoId = videoId,
-            finished = DatabaseHelper.isVideoWatched(
-                player.currentPosition,
-                player.duration.div(1000)
-            ),
+            finished = DatabaseHelper.isVideoWatched(position, duration),
             addedDate = Clock.System.now().toEpochMilliseconds(),
-            positionMillis = player.currentPosition
+            positionMillis = position
         )
         CoroutineScope(Dispatchers.IO).launch {
             try {
