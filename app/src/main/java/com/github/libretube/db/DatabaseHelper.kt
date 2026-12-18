@@ -25,6 +25,7 @@ object DatabaseHelper {
         UserDataRepositoryHelper.userDataRepository
             .getFromWatchHistory(videoId)
     }.getOrNull()?.metadata?.positionMillis
+        ?: Database.watchPositionDao().findById(videoId)?.position
 
     suspend fun isVideoWatched(videoId: String, duration: Long): Boolean =
         withContext(Dispatchers.IO) {
@@ -34,11 +35,11 @@ object DatabaseHelper {
         }
 
     fun isVideoWatched(positionMillis: Long, durationSeconds: Long?): Boolean {
-        if (durationSeconds == null) return false
-
+        val duration = durationSeconds ?: 0L
         val progress = positionMillis / 1000
 
-        return durationSeconds - progress <= ABSOLUTE_WATCHED_THRESHOLD && progress >= RELATIVE_WATCHED_THRESHOLD * durationSeconds
+        return duration - progress <= ABSOLUTE_WATCHED_THRESHOLD &&
+            progress >= RELATIVE_WATCHED_THRESHOLD * duration
     }
 
     suspend fun filterUnwatched(streams: List<StreamItem>): List<StreamItem> {

@@ -34,14 +34,15 @@ fun View.setWatchProgressLength(videoId: String, duration: Long) {
 }
 
 fun View.setWatchProgressLength(positionMillis: Long?, duration: Long) {
+    val isWatched = positionMillis?.let { DatabaseHelper.isVideoWatched(it, duration) } == true
     val progress = positionMillis?.div(1000)
-    if (progress == null || progress == 0L || duration <= 0L) {
+    if (progress == null || progress == 0L || (duration <= 0L && !isWatched)) {
         isGone = true
         return
     }
 
     updateLayoutParams<ConstraintLayout.LayoutParams> {
-        matchConstraintPercentWidth = progress.toFloat() / duration.toFloat()
+        matchConstraintPercentWidth = if (isWatched) 1f else progress.toFloat() / duration.toFloat()
     }
 
     var backgroundColor = ThemeHelper.getThemeColor(
