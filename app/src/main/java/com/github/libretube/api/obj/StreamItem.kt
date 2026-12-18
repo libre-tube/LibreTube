@@ -61,7 +61,7 @@ data class StreamItem(
         views = views,
         isShort = isShort
     )
-    
+
     fun toWatchHistoryItem(videoId: String) = WatchHistoryItem(
         videoId = videoId,
         title = title,
@@ -70,15 +70,16 @@ data class StreamItem(
         uploaderUrl = uploaderUrl?.toID(),
         uploaderAvatar = uploaderAvatar?.let { ProxyHelper.unwrapUrl(it) },
         thumbnailUrl = thumbnail?.let { ProxyHelper.unwrapUrl(it) },
-        duration = duration
+        duration = duration,
+        isShort = isShort
     )
 
     fun toWatchHistoryEntry(positionMillis: Long?) = WatchHistoryEntry(
         metadata = WatchHistoryEntryMetadata(
             videoId = url!!.toID(),
             addedDate = Clock.System.now().toEpochMilliseconds(),
-            finished = positionMillis?.let { DatabaseHelper.isVideoWatched(it, duration) } ?: false,
-            positionMillis = positionMillis
+            finished = watchPosition?.let { DatabaseHelper.isVideoWatched(it, item.duration ?: 0) }
+                    positionMillis = positionMillis
         ),
         video = this
     )
