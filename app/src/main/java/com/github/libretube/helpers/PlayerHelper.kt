@@ -833,9 +833,7 @@ object PlayerHelper {
 
     fun saveWatchPosition(player: Player, videoId: String) {
         val isCompleted = player.playbackState == Player.STATE_ENDED
-        if (!isCompleted &&
-            (player.duration == C.TIME_UNSET || player.currentPosition in listOf(0L, C.TIME_UNSET))
-        ) {
+        if (!isCompleted && player.currentPosition in listOf(0L, C.TIME_UNSET)) {
             return
         }
 
