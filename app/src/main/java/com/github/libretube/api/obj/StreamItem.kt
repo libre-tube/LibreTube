@@ -78,7 +78,9 @@ data class StreamItem(
         metadata = WatchHistoryEntryMetadata(
             videoId = url!!.toID(),
             addedDate = Clock.System.now().toEpochMilliseconds(),
-            finished = positionMillis?.let { DatabaseHelper.isVideoWatched(it, duration) } ?: false,
+            finished = positionMillis?.let {
+                DatabaseHelper.isVideoWatched(it, duration ?: 0)
+            } ?: false,
             positionMillis = positionMillis
         ),
         video = this
