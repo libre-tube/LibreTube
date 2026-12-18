@@ -20,7 +20,7 @@ data class WatchHistoryRow(
         return WatchHistoryEntry(
             metadata = WatchHistoryEntryMetadata(
                 videoId = item.videoId,
-                finished = watchPosition?.let { DatabaseHelper.isVideoWatched(it, item.duration ?: 0) }
+                finished = watchPosition?.let { DatabaseHelper.isVideoWatched(it, item.duration) }
                     ?: false,
                 addedDate = -1,
                 positionMillis = watchPosition,

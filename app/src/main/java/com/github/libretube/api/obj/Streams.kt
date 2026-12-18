@@ -96,8 +96,7 @@ data class Streams(
             duration = duration,
             views = views,
             uploaderVerified = uploaderVerified,
-            shortDescription = description,
-            isShort = isShort
+            shortDescription = description
         )
     }
 
