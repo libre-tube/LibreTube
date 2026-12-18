@@ -256,6 +256,8 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
      */
     @CallSuper
     open fun navigateVideo(videoId: String) {
+        saveWatchPosition()
+
         sponsorBlockSegments = emptyList()
         // Clear any exceptions we manually set
         sessions.forEach { it.setPlaybackException(null) }
