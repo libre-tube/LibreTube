@@ -25,6 +25,7 @@ object DatabaseHelper {
         UserDataRepositoryHelper.userDataRepository
             .getFromWatchHistory(videoId)
     }.getOrNull()?.metadata?.positionMillis
+        ?: Database.watchPositionDao().findById(videoId)?.position
 
     suspend fun isVideoWatched(videoId: String, duration: Long): Boolean =
         withContext(Dispatchers.IO) {
