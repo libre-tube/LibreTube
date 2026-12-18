@@ -61,7 +61,7 @@ data class StreamItem(
         views = views,
         isShort = isShort
     )
-
+    
     fun toWatchHistoryItem(videoId: String) = WatchHistoryItem(
         videoId = videoId,
         title = title,
