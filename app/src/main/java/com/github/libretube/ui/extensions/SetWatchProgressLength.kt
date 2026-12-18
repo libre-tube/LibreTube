@@ -34,7 +34,8 @@ fun View.setWatchProgressLength(videoId: String, duration: Long) {
 }
 
 fun View.setWatchProgressLength(positionMillis: Long?, duration: Long) {
-    val isMarkedAsWatched = positionMillis == Long.MAX_VALUE
+    val isMarkedAsWatched = positionMillis == Long.MAX_VALUE ||
+        positionMillis?.let { DatabaseHelper.isVideoWatched(it, duration) } == true
     val progress = positionMillis?.div(1000)
     if (progress == null || progress == 0L || (duration <= 0L && !isMarkedAsWatched)) {
         isGone = true
