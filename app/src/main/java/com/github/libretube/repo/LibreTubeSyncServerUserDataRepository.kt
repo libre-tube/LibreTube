@@ -312,7 +312,9 @@ class LibreTubeSyncServerUserDataRepository : UserDataRepository {
         return WatchHistoryItem(
             addedDate = addedDate,
             watchedState = if (finished) WatchedState.Completed else WatchedState.Watching,
-            positionMillis = positionMillis?.toInt()
+            // the sync server stores the position as a 32-bit integer, so clamp it to avoid
+            // overflowing (e.g. Long.MAX_VALUE is used when marking a video as watched)
+            positionMillis = positionMillis?.coerceIn(0L, Int.MAX_VALUE.toLong())?.toInt()
         )
     }
 
