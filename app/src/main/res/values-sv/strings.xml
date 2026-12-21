@@ -562,4 +562,9 @@
     <string name="channel_sort_latest">Senaste</string>
     <string name="channel_sort_popular">Populära</string>
     <string name="channel_sort_oldest">Äldsta</string>
+    <plurals name="sleep_timer_chip_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="many">%d min</item>
+        <item quantity="other">%d minuter</item>
+    </plurals>
 </resources>
