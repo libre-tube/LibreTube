@@ -84,7 +84,7 @@
     <string name="music_videos">วิดีโอ YT Music</string>
     <string name="music_albums">อัลบั้ม YT Music</string>
     <string name="segment_skipped">เซกเมนต์ที่ข้ามไปแล้ว</string>
-    <string name="category_sponsor_summary">การโปรโมทแบบได้รับเงินสนับสนุน, การแนะนำแบบได้รับเงินสนับสนุน และการโฆษณาทางตรง ไม่รวมการโปรโมทตนเอง หรือการแนะนำฟรีให้ กับเนื้อหา, ผู้สร้าง, เว็บไซต์ และผลิตภัณฑ์</string>
+    <string name="category_sponsor_summary">การโปรโมทแบบได้รับเงินสนับสนุน การแนะนำแบบได้รับเงินสนับสนุน และการโฆษณาทางตรง ไม่รวมการโปรโมทตนเอง หรือการแนะนำฟรีให้กับเนื้อหา ผู้สร้าง เว็บไซต์ และผลิตภัณฑ์</string>
     <string name="music_songs">เพลง YT Music</string>
     <string name="category_sponsor">สปอนเซอร์</string>
     <string name="music_artists">ศิลปิน YT Music</string>
@@ -139,7 +139,7 @@
     <string name="category_filler_summary">สำหรับส่วนที่เป็นเนื้อหานอกเรื่องหรือมุขเพื่อเพิ่มเวลาหรือให้ตลกขบขัน เป็นส่วนที่ไม่จำเป็นที่จะต้องเข้าใจในเนื้อหาหลักของวิดีโอนั้น</string>
     <string name="category_music_offtopic">เพลง: ส่วนที่ไม่ใช่เพลง</string>
     <string name="category_music_offtopic_summary">ใช้ในวิดีโอเพลงเท่านั้น ควรจะครอบคลุมส่วนที่ไม่ได้ปรากฏอยู่ในตัวเพลงจริงๆ ท้ายที่สุด วิดีโอควรมีความยาวให้คล้ายกับเวอร์ชั่นที่อยู่ใน Spotify หรือเวอร์ชั่นอื่นๆ หรือลดเสียงสนทนาและสิ่งอื่นๆ ที่ไม่เกี่ยวข้องให้ได้มากที่สุด</string>
-    <string name="category_preview_summary">สำหรับส่วนที่มีเนื้อหาสำหรับอนาคตโดยไม่มีข้อมูลเพิ่มเติม ถ้ารวมคลิปที่ปรากฏอยู่ในนี้เท่านั้น อาจเป็นไปได้ว่าอยู่ในผิดประเภท</string>
+    <string name="category_preview_summary">สำหรับส่วนที่มีเนื้อหาสำหรับอนาคตโดยไม่มีข้อมูลเพิ่มเติม ถ้ารวมคลิปที่เนื้อหาปรากฏอยู่ในนี้เท่านั้น อาจเป็นไปได้ว่าอยู่ในผิดประเภท</string>
     <string name="category_highlight">แสดงจุดสำคัญของวิดีโอ</string>
     <string name="off">ปิด</string>
     <string name="automatic">อัตโนมัติ</string>
