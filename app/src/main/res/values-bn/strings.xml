@@ -62,7 +62,7 @@
     <string name="color_green">সবুজ</string>
     <string name="color_purple">বেগুনি</string>
     <string name="color_red">লাল</string>
-    <string name="category_interaction">মিথস্ক্রিয়া রিমাইন্ডার (লাইক ও সাবস্ক্রাইব)</string>
+    <string name="category_interaction">মিথস্ক্রিয়া অভিজ্ঞান</string>
     <string name="category_outro">ইতিকথা ও কৃতিত্ব</string>
     <string name="category_outro_summary">ভিডিওর সমাপ্তিতে উল্লেখ করা হয়েছে এমন অংশ। প্রয়োজনীয় তথ্য আছে এমন উপসংহারের জন্য অপ্রযোজ্য</string>
     <string name="material_you">ম্যাটেরিয়াল ইউ</string>
@@ -82,7 +82,7 @@
     <string name="gradientIcon">গ্লিব গ্রেডিয়েন্ট</string>
     <string name="fireIcon">ফ্যাশনেবল আগুন</string>
     <string name="flameIcon">জ্বলন্ত শিখা</string>
-    <string name="instance_summary">পাইপড, লগইন এবং অ্যাকাউন্ট</string>
+    <string name="instance_summary">তথ্য সমলয়ন, বিবরণ এবং ইতিহাস</string>
     <string name="customInstance_summary">যোগ করুন…</string>
     <string name="instance_name">ইনস্ট্যান্সের নাম</string>
     <string name="instance_api_url">ইনস্ট্যান্স এপিআই লিংক</string>
@@ -182,7 +182,7 @@
     <string name="data_saver_mode_summary">থাম্বনেইল ও অনান্য ছবি লোড করবেন না</string>
     <string name="search_history_summary">সার্চগুলো মনে রাখুন</string>
     <string name="notifications">নোটিফিকেশন</string>
-    <string name="notify_new_streams">নতুন ভিডিওর জন্য নোটিফিকেশন</string>
+    <string name="notify_new_streams">নতুন ভিডিওর জন্য নোটিফিকেশন দেখান</string>
     <string name="notify_new_streams_summary">আপনার সাবস্ক্রাইব করা ক্রিয়েটরদের থেকে আসা নতুন ভিডিওর নোটিফিকেশন</string>
     <string name="history_empty">এখন পর্যন্ত কোনো ইতিহাস নেই।</string>
     <string name="most_recent">নতুন</string>
@@ -196,7 +196,7 @@
     <string name="network_all">সব</string>
     <string name="network_wifi">শুধু ওয়াই-ফাইতে</string>
     <string name="translate">অনুবাদ</string>
-    <string name="general_summary">ভাষা এবং এলাকা</string>
+    <string name="general_summary">ডাউনলোডসমূহ এবং ডেটা রক্ষাকারী</string>
     <string name="required_network">নেটওয়ার্ক প্রয়োজন</string>
     <string name="take_a_break">বিরতি নেয়ার সময় চলে এসেছে</string>
     <string name="resize_mode_fit">ফিট</string>
@@ -209,12 +209,12 @@
     <string name="captions">ক্যাপশনগুলো</string>
     <string name="none">None</string>
     <string name="playerAudioQuality">অডিও কোয়ালিটি</string>
-    <string name="export_subscriptions">সাবস্ক্রিপশনগুলো এক্সপোর্ট করুন</string>
+    <string name="export_subscriptions">সাবস্ক্রিপশনগুলো ফিরিয়ে আনুন</string>
     <string name="add_to_queue">কিউতে যোগ করুন</string>
     <string name="backup_restore">ব্যাকআপ এবং পুনরুদ্ধার</string>
     <string name="backup">ব্যাকআপ</string>
     <string name="autoRotatePlayer_summary">ডিভাইস ঘোরালে ফুলস্ক্রিণ প্লেব্যাক</string>
-    <string name="watch_history_summary">দেখা ভিডিওগুলোতে ডিভাইসে ট্র্যাক রাখুন</string>
+    <string name="watch_history_summary">দেখা ভিডিওগুলোর প্রমান রাখুন</string>
     <string name="history_summary">দেখা এবং সার্চ হিস্ট্রি</string>
     <string name="watch_positions_title">প্লেব্যাকের পজিশন মনে রাখুন</string>
     <string name="reset_watch_positions">রিসেট</string>
@@ -247,7 +247,7 @@
     <string name="push_channel_name">নোটিফিকেশন ওয়ার্কার</string>
     <string name="push_channel_description">নতুন স্ট্রিম আসলে নোটিফিকেশন দেখান।</string>
     <string name="navigation_bar">নেভিগেশনবার</string>
-    <string name="backup_customInstances">কাস্টম ইন্সটেন্সগুলো</string>
+    <string name="backup_customInstances">পদ্ধতি নিদর্শন</string>
     <string name="playback_pitch">পিচ</string>
     <string name="download_channel_name">ডাউনলোড সার্ভিস</string>
     <string name="change_region">বর্তমান এলাকায় ট্রেডিং অ্যাভেলেবল নেই। সেটিংসে গিয়ে অন্যটি বাছুন।</string>
@@ -323,7 +323,7 @@
     <string name="createNewPlaylist">নতুন প্লেলিস্ট তৈরি করুন</string>
     <string name="albums">অ্যালবামগুলো</string>
     <string name="finished">সমাপ্ত</string>
-    <string name="music_artists">YT মিউজিক শিল্পি</string>
+    <string name="music_artists">YT সংগীত শিল্পী</string>
     <string name="category_highlight">ভিডিও হাইলাইট দেখুন</string>
     <string name="category_highlight_summary">হয় বিজ্ঞাপনের শিরোনাম, থাম্বনেইল অথবা ভিডিওর সবচেয়ে আকর্ষণীয় অংশ হতে পারে। অধ্যায় বিভাগে এটিতে ট্যাপ করে আপনি এটি এড়িয়ে যেতে পারেন</string>
     <string name="category_exclusive_access">এক্সক্লুসিভ এক্সেস</string>
@@ -385,4 +385,10 @@
     <string name="chapters_videoHighlight">ভিডিও হাইলাইট</string>
     <string name="player_channel_name">প্লেয়ার সার্ভিস</string>
     <string name="player_channel_description">ভিডিও চলার সময় একটি বিজ্ঞপ্তি দেখায়</string>
+    <string name="show_updates_summary">প্রতিবার অ্যাপ খোলার সাথেই সয়ংক্রিয়ভাবে হলনাগাদের জন্য চেক করুন।</string>
+    <string name="channel_sort_latest">সর্বশেষ</string>
+    <string name="channel_sort_popular">জনপ্রিয়</string>
+    <string name="channel_sort_oldest">পুরোনো</string>
+    <string name="sort_channel">চ্যানেলের নাম</string>
+    <string name="sort_size">আকার</string>
 </resources>
