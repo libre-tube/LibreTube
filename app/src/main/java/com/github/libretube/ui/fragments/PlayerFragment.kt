@@ -2,12 +2,14 @@ package com.github.libretube.ui.fragments
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AppOpsManager
 import android.app.Dialog
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.media.session.PlaybackState
@@ -15,6 +17,9 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.os.Process
+import android.util.Log
+import android.util.Rational
 import android.view.KeyEvent
 import android.view.PixelCopy
 import android.view.SurfaceView
@@ -27,6 +32,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.trackPipAnimationHintView
 import androidx.constraintlayout.motion.widget.MotionLayout
 import androidx.constraintlayout.motion.widget.TransitionAdapter
+import androidx.core.app.PictureInPictureParamsCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.core.graphics.drawable.toDrawable
@@ -57,8 +63,6 @@ import com.github.libretube.api.JsonHelper
 import com.github.libretube.api.obj.ChapterSegment
 import com.github.libretube.api.obj.Segment
 import com.github.libretube.api.obj.Streams
-import com.github.libretube.compat.PictureInPictureCompat
-import com.github.libretube.compat.PictureInPictureParamsCompat
 import com.github.libretube.constants.CustomPlaybackException
 import com.github.libretube.constants.IntentData
 import com.github.libretube.databinding.FragmentPlayerBinding
@@ -68,10 +72,13 @@ import com.github.libretube.enums.PlayerCommand
 import com.github.libretube.enums.PlayerEvent
 import com.github.libretube.enums.SbSkipOptions
 import com.github.libretube.enums.ShareObjectType
+import com.github.libretube.extensions.TAG
 import com.github.libretube.extensions.formatShort
 import com.github.libretube.extensions.parcelable
 import com.github.libretube.extensions.serializableExtra
+import com.github.libretube.extensions.toAspectRatio
 import com.github.libretube.extensions.toID
+import com.github.libretube.extensions.toastFromMainThread
 import com.github.libretube.extensions.togglePlayPauseState
 import com.github.libretube.extensions.updateIfChanged
 import com.github.libretube.helpers.BackgroundHelper
@@ -226,7 +233,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     private val playerListener = object : Player.Listener {
         override fun onIsPlayingChanged(isPlaying: Boolean) {
-            PictureInPictureCompat.setPictureInPictureParams(requireActivity(), pipParams)
+            requireActivity().setPictureInPictureParams(pipParams)
 
             if (isPlaying && PlayerHelper.sponsorBlockEnabled) {
                 handler.postDelayed(
@@ -271,11 +278,10 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             }
 
             // listen for the stop button in the notification
-            if (playbackState == PlaybackState.STATE_STOPPED &&
-                PictureInPictureCompat.isInPictureInPictureMode(requireActivity())
-            ) {
+            val activity = requireActivity()
+            if (playbackState == PlaybackState.STATE_STOPPED && activity.isInPictureInPictureMode) {
                 // finish PiP by finishing the activity
-                activity?.finish()
+                activity.finish()
             }
 
             // Buffering timeout after 10 Minutes
@@ -678,7 +684,14 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         binding.playerMotionLayout.transitionToStart()
 
         val activity = requireActivity()
-        PictureInPictureCompat.setPictureInPictureParams(activity, pipParams)
+        try {
+            activity.setPictureInPictureParams(pipParams)
+        } catch (e: IllegalStateException) {
+            // some devices claim to support PiP, but produce an exception when using PiP
+            // https://github.com/libre-tube/LibreTube/issues/8163
+            Log.e(TAG(), e.stackTraceToString())
+            activity.toastFromMainThread(e.localizedMessage.orEmpty())
+        }
     }
 
     private fun closeMiniPlayer() {
@@ -746,7 +759,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         binding.relPlayerPip.isVisible = isPipAvailable()
 
         binding.relPlayerPip.setOnClickListener {
-            PictureInPictureCompat.enterPictureInPictureMode(requireActivity(), pipParams)
+            requireActivity().enterPictureInPictureMode(pipParams)
             isEnteringPiPMode = true
         }
 
@@ -995,8 +1008,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
         // wrapped in runCatching since the activity may already be finishing/destroyed
         // at this point, which makes the system throw an IllegalStateException
         runCatching {
-            PictureInPictureCompat
-                .setPictureInPictureParams(requireActivity(), pipParams)
+            requireActivity().setPictureInPictureParams(pipParams)
         }
 
         runCatching {
@@ -1066,7 +1078,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                     SbSkipOptions.MANUAL
                 ) || autoSkipTemporarilyDisabled
             ) {
-                if (!PictureInPictureCompat.isInPictureInPictureMode(requireActivity())) {
+                if (!requireActivity().isInPictureInPictureMode) {
                     playerBackgroundBinding.sbSkipBtn.isVisible = true
                 }
                 playerBackgroundBinding.sbSkipBtn.setOnClickListener {
@@ -1167,15 +1179,9 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
         setPlayerDefaults()
 
-        binding.player.useController = false
-
-        if (binding.playerMotionLayout.progress != 1.0f) {
-            // show controllers when not in picture in picture mode
-            val inPipMode = PictureInPictureCompat.isInPictureInPictureMode(requireActivity())
-            if (!inPipMode) {
-                binding.player.useController = true
-            }
-        }
+        // show controllers when not in picture-in-picture mode
+        binding.player.useController = binding.playerMotionLayout.progress != 1.0f &&
+            !requireActivity().isInPictureInPictureMode
 
         viewModel.isOrientationChangeInProgress = false
 
@@ -1404,36 +1410,31 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
 
     fun onUserLeaveHint() {
         if (shouldStartPiP()) {
-            PictureInPictureCompat.enterPictureInPictureMode(requireActivity(), pipParams)
+            requireActivity().enterPictureInPictureMode(pipParams)
         }
     }
 
     private val pipParams: PictureInPictureParamsCompat
-        get() = run {
+        get() {
             val isPlaying = ::playerController.isInitialized && playerController.isPlaying
-
-            PictureInPictureParamsCompat.Builder()
-                .setActions(
-                    PlayerHelper.getPiPModeActions(
-                        requireActivity(),
-                        isPlaying
-                    )
-                )
-                .setAutoEnterEnabled(isPlaying)
-                .apply {
-                    if (isPlaying) {
-                        setAspectRatio(playerController.videoSize)
-                    }
-                }
-                .build()
+            val videoSize = if (isPlaying) playerController.videoSize else null
+            return PictureInPictureParamsCompat(
+                actions = PlayerHelper.getPiPModeActions(requireActivity(), isPlaying),
+                isEnabled = isPlaying,
+                aspectRatio = videoSize?.toAspectRatio(),
+            )
         }
 
     /**
      * Detect whether PiP is supported and enabled
      */
-    private fun isPipAvailable() =
-        PictureInPictureCompat.isPictureInPictureAvailable(requireContext())
-                && PictureInPictureCompat.isPictureInPictureEnabled(requireContext())
+    private fun isPipAvailable(): Boolean {
+        val context = requireContext()
+        val isAvailable = context.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+        val appOpsManager = context.getSystemService(AppOpsManager::class.java)!!
+        val isEnabled = appOpsManager.checkOpNoThrow(AppOpsManager.OPSTR_PICTURE_IN_PICTURE, Process.myUid(), context.packageName) == AppOpsManager.MODE_ALLOWED
+        return isAvailable && isEnabled
+    }
 
     private fun shouldStartPiP(): Boolean {
         return isPipAvailable() && ::playerController.isInitialized && playerController.isPlaying
@@ -1465,10 +1466,8 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
 
-        if (_binding == null ||
-            // If in PiP mode, orientation is given as landscape.
-            PictureInPictureCompat.isInPictureInPictureMode(requireActivity())
-        ) {
+        // If in PiP mode, orientation is given as landscape.
+        if (_binding == null || requireActivity().isInPictureInPictureMode) {
             return
         }
 
