@@ -35,7 +35,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.github.libretube.BuildConfig
 import com.github.libretube.NavDirections
 import com.github.libretube.R
-import com.github.libretube.compat.PictureInPictureCompat
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.databinding.ActivityMainBinding
@@ -507,7 +506,7 @@ class MainActivity : AbstractPlayerHostActivity() {
 
     private fun loadIntentData() {
         // If activity is running in PiP mode, then start it in front.
-        if (PictureInPictureCompat.isInPictureInPictureMode(this)) {
+        if (isInPictureInPictureMode) {
             val nIntent = Intent(this, MainActivity::class.java)
             nIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             startActivity(nIntent)

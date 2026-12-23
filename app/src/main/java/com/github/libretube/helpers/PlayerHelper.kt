@@ -1,10 +1,12 @@
 package com.github.libretube.helpers
 
 import android.app.Activity
+import android.app.RemoteAction
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.Resources
+import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Looper
 import android.util.Base64
@@ -14,10 +16,8 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.OptIn
 import androidx.annotation.StringRes
 import androidx.core.app.PendingIntentCompat
-import androidx.core.app.RemoteActionCompat
 import androidx.core.content.getSystemService
 import androidx.core.content.res.ResourcesCompat
-import androidx.core.graphics.drawable.IconCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.net.toUri
 import androidx.media3.common.AudioAttributes
@@ -362,10 +362,10 @@ object PlayerHelper {
 
     private fun getRemoteAction(
         activity: Activity,
-        icon: IconCompat,
+        icon: Icon,
         @StringRes title: Int,
         event: PlayerEvent
-    ): RemoteActionCompat {
+    ): RemoteAction {
         val intent = Intent(getIntentActionName(activity))
             .setPackage(activity.packageName)
             .putExtra(CONTROL_TYPE, event)
@@ -373,23 +373,23 @@ object PlayerHelper {
             PendingIntentCompat.getBroadcast(activity, event.ordinal, intent, 0, false)!!
 
         val text = activity.getString(title)
-        return RemoteActionCompat(icon, text, text, pendingIntent)
+        return RemoteAction(icon, text, text, pendingIntent)
     }
 
-    private fun seekIconWithSpeed(resources: Resources, @DrawableRes resourceId: Int): IconCompat {
+    private fun seekIconWithSpeed(resources: Resources, @DrawableRes resourceId: Int): Icon {
         val textSize = 15 * resources.displayMetrics.density
         val bitmap = ResourcesCompat.getDrawable(resources, resourceId, null)!!.toBitmap()
         ImageHelper.insertText(bitmap, seekIncrement.div(1000).toString(), 0.5f, 0.65f, textSize)
-        return IconCompat.createWithBitmap(bitmap)
+        return Icon.createWithBitmap(bitmap)
     }
 
     /**
      * Create controls to use in the PiP window
      */
-    fun getPiPModeActions(activity: Activity, isPlaying: Boolean): List<RemoteActionCompat> {
+    fun getPiPModeActions(activity: Activity, isPlaying: Boolean): List<RemoteAction> {
         val audioModeAction = getRemoteAction(
             activity,
-            IconCompat.createWithResource(activity, R.drawable.ic_headphones),
+            Icon.createWithResource(activity, R.drawable.ic_headphones),
             R.string.background_mode,
             PlayerEvent.Background
         )
@@ -404,14 +404,14 @@ object PlayerHelper {
 
         val playPauseAction = getRemoteAction(
             activity,
-            IconCompat.createWithResource(activity, if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play),
+            Icon.createWithResource(activity, if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play),
             if (isPlaying) R.string.resume else R.string.pause,
             PlayerEvent.PlayPause
         )
 
         val skipNextAction = getRemoteAction(
             activity,
-            IconCompat.createWithResource(activity, R.drawable.ic_next),
+            Icon.createWithResource(activity, R.drawable.ic_next),
             R.string.play_next,
             PlayerEvent.Next
         )
