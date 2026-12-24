@@ -26,22 +26,46 @@ class SabrDataSource(
     }
 
     override fun open(dataSpec: DataSpec): Long {
-        val playbackRequest = dataSpec.customData as PlaybackRequest?
+        val playbackRequest = dataSpec.customData as? PlaybackRequest
+            ?: throw IOException("Missing playback request")
 
         transferInitializing(dataSpec)
         transferStarted(dataSpec)
         val segment = try {
-            sabrClient.getNextSegment(playbackRequest!!)!!
+            sabrClient.getNextSegment(playbackRequest)
         } catch (e: Exception) {
             Log.e(
                 SabrClient::class.java.name,
-                "open: failed to get segment ${playbackRequest!!.segment} for ${playbackRequest.format.itag}: $e"
+                "open: failed to get segment ${playbackRequest.segment} for ${playbackRequest.format.itag}: $e"
             )
-            throw IOException()
+            throw IOException(
+                "Failed to get segment ${playbackRequest.segment} for ${playbackRequest.format.itag}",
+                e
+            )
+        } catch (e: AssertionError) {
+            // AssertionErrors are Errors and would otherwise escape to ExoPlayer's loader thread
+            // and crash the whole app instead of failing this load.
+            Log.e(
+                SabrClient::class.java.name,
+                "open: assertion failed to get segment ${playbackRequest.segment} for ${playbackRequest.format.itag}: $e"
+            )
+            throw IOException(
+                "Failed to get segment ${playbackRequest.segment} for ${playbackRequest.format.itag}",
+                e
+            )
+        } ?: run {
+            Log.w(
+                SabrClient::class.java.name,
+                "open: segment ${playbackRequest.segment} for ${playbackRequest.format.itag} is not available"
+            )
+            throw IOException(
+                "Segment ${playbackRequest.segment} for ${playbackRequest.format.itag} is not available"
+            )
         }
 
-        data = CompositeBuffer(segment.data)
-        return data!!.remaining().toLong()
+        val buffer = CompositeBuffer(segment.data)
+        data = buffer
+        return buffer.remaining().toLong()
     }
 
     override fun getUri(): Uri? {
@@ -62,17 +86,17 @@ class SabrDataSource(
         offset: Int,
         length: Int,
     ): Int {
-        assert(data != null)
+        val data = data ?: return C.RESULT_END_OF_INPUT
         if (length == 0) {
             return 0;
         }
 
-        if (!data!!.hasRemaining()) {
+        if (!data.hasRemaining()) {
             return C.RESULT_END_OF_INPUT
         }
 
-        val bytesToRead = minOf(length, data!!.remaining())
-        data!!.read(buffer, offset, bytesToRead)
+        val bytesToRead = minOf(length, data.remaining())
+        data.read(buffer, offset, bytesToRead)
 
         // this is not the actual amount of bytes transferred, since the SABR stream has some overhead,
         // e.g. for format metadata

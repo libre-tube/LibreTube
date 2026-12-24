@@ -280,12 +280,17 @@ class SabrClient private constructor(
      * Get the number of the last segment.
      *
      * Calling [getNextSegment] with [PlaybackRequest.segment] set to a value larger than the last
-     * segment number will crash the client.
+     * segment number will return `null`.
      */
-    fun getEndSegmentNumber(formatId: FormatId): Long? = initializedFormats[formatId.itag]?.endSegmentNumber
+    fun getEndSegmentNumber(formatId: FormatId): Long? = runBlocking {
+        withContext(dispatcher) {
+            initializedFormats[formatId.itag]?.endSegmentNumber
+        }
+    }
 
     /**
-     * Returns the segment specified in [playbackRequest].
+     * Returns the segment specified in [playbackRequest], or `null` if the segment is not available,
+     * e.g. because it lies past the end of the stream.
      * Segments are usually of a length between 2 and 10 seconds.
      */
     fun getNextSegment(playbackRequest: PlaybackRequest): Segment? {
@@ -294,23 +299,19 @@ class SabrClient private constructor(
         }
         val itag = playbackRequest.format.itag
 
-        // the player should never request data past the end of the stream
-        assert(
-            playbackRequest.playerPosition < (initializedFormats[itag]?.duration ?: Long.MAX_VALUE)
-        ) { "Requested segment for finished format" }
-
         Log.d(
             TAG,
             "getNextSegment: loading media data for $itag at position ${playbackRequest.playerPosition}"
         )
 
-        // synchronize buffered segments with the actually buffered segments from the player
-        initializedFormats[itag]?.bufferedSegments?.keys?.retainAll(playbackRequest.bufferedSegments)
-
         return runBlocking {
             // ensure that the data is only ever accessed by a single thread
             withContext(dispatcher) {
                 var format = initializedFormats[itag]
+
+                // synchronize buffered segments with the actually buffered segments from the player
+                format?.bufferedSegments?.keys?.retainAll(playbackRequest.bufferedSegments)
+
                 if (format == null || !format.hasSegment(playbackRequest.segment)) {
                     // remove segments that where downloaded, but never requested by the player
                     // (e.g. due to seeking), to avoid keeping them around forever and thus leaking memory
@@ -341,11 +342,18 @@ class SabrClient private constructor(
         val data = fetchStreamData(playbackRequest, audioFormat, videoFormat)
 
         val parser = UmpParser(data)
-        while (true) {
-            val part = parser.readPart() ?: break
-            processPart(part)
+        try {
+            while (true) {
+                val part = parser.readPart() ?: break
+                processPart(part)
+            }
+            // Do not crash the player on left-over data, e.g. from an incomplete/truncated part.
+            if (parser.data().isNotEmpty()) {
+                Log.w(TAG, "media: Parser has ${parser.data().size} bytes of left-over data")
+            }
+        } finally {
+            partialSegments.clear()
         }
-        assert(parser.data().isEmpty()) { "Parser has left-over data" }
     }
 
     /**
