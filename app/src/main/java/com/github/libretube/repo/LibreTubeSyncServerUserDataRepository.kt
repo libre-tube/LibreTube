@@ -147,13 +147,13 @@ class LibreTubeSyncServerUserDataRepository : UserDataRepository {
     }
 
     private fun StreamItem.toCreateVideo(): CreateVideo = CreateVideo(
-        id = url!!.toID(),
+        id = url?.toID().orEmpty(),
         title = title.orEmpty(),
         thumbnailUrl = thumbnail.orEmpty(),
         duration = duration?.toInt() ?: -1,
         uploadDate = uploaded,
         uploader = Channel(
-            id = uploaderUrl!!.toID(),
+            id = uploaderUrl?.toID().orEmpty(),
             name = uploaderName.orEmpty(),
             avatar = uploaderAvatar,
             verified = uploaderVerified == true
