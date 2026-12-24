@@ -3,12 +3,11 @@ package com.github.libretube.extensions
 import android.util.Rational
 import androidx.media3.common.VideoSize
 
+private val MINIMUM = Rational(41841, 100000)
+private val MAXIMUM = Rational(239, 100)
+private val DEFAULT = Rational(4, 3)
+
 fun VideoSize.toAspectRatio(): Rational {
-    val ratio = (width.toFloat() / height)
-    return when {
-        ratio.isNaN() -> Rational(4, 3)
-        ratio <= 0.418410 -> Rational(41841, 100000)
-        ratio >= 2.390000 -> Rational(239, 100)
-        else -> Rational(width, height)
-    }
+    val rational = Rational(width, height)
+    return if (rational.isFinite) rational.coerceIn(MINIMUM, MAXIMUM) else DEFAULT
 }
