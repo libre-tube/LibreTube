@@ -50,4 +50,11 @@ data class PipedStream(
         language = audioTrackLocale,
         downloadSize = contentLength
     )
+
+    /**
+     * Whether the stream is using high dynamic range colors.
+     *
+     */
+    // Source: https://gist.github.com/MartinEesmaa/2f4b261cb90a47e9c41ba115a011a4aa
+    fun isHdr() = itag!! in 330..337 || itag in 694..702
 }

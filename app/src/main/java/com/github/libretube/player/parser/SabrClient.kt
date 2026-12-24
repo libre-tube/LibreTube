@@ -21,12 +21,12 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import org.schabi.newpipe.extractor.services.youtube.YoutubeParsingHelper
 import video_streaming.BufferedRangeOuterClass.BufferedRange
 import video_streaming.ClientAbrStateOuterClass.ClientAbrState
 import video_streaming.FormatInitializationMetadataOuterClass.FormatInitializationMetadata
 import video_streaming.MediaCapabilitiesOuterClass.MediaCapabilities
 import video_streaming.MediaCapabilitiesOuterClass.MediaCapabilities.VideoFormatCapability
+import video_streaming.MediaCapabilitiesOuterClass.MediaCapabilities.VideoFormatCapability.VideoCodec
 import video_streaming.MediaHeaderOuterClass.MediaHeader
 import video_streaming.NextRequestPolicyOuterClass.NextRequestPolicy
 import video_streaming.PlaybackCookieOuterClass.PlaybackCookie
@@ -366,12 +366,16 @@ class SabrClient private constructor(
         val xtags = audioFormat?.formatId()?.xtags?.let { Xtags(it) }
 
         val playerTimeMs = playbackRequest.segmentStartTimeMs
+
+        val enableHdr =
+            DisplayHelper.supportsHdr(LibreTubeApp.instance) && videoFormat?.stream?.isHdr() == true
+
         val clientState = ClientAbrState.newBuilder()
             .setPlayerTimeMs(playerTimeMs)
-            // only set for mobile clients
+            // only set for mobile clients/visionOS
             .setMediaCapabilities(
                 MediaCapabilities.newBuilder()
-                    .setHdrModeBitmask(if (DisplayHelper.supportsHdr(LibreTubeApp.instance)) 3 else 0)
+                    .setHdrModeBitmask(if (enableHdr) 3 else 0)
                     .addAllVideoFormatCapabilities(
                         VideoCodec.entries.filter { it != VideoCodec.UNKNOWN_CODEC }.map {
                             VideoFormatCapability.newBuilder()
