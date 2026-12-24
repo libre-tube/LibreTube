@@ -375,7 +375,7 @@ class SabrClient private constructor(
                     .addAllVideoFormatCapabilities(
                         VideoFormatCapability.VideoCodec.entries.map {
                             VideoFormatCapability.newBuilder()
-                                .setVideoCodec(it.ordinal)
+                                .setVideoCodec(it.number)
                                 .setIs10BitSupported(true)
                                 .setEfficient(true)
                                 .build()
