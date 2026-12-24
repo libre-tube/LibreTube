@@ -373,7 +373,7 @@ class SabrClient private constructor(
                 MediaCapabilities.newBuilder()
                     .setHdrModeBitmask(if (DisplayHelper.supportsHdr(LibreTubeApp.instance)) 3 else 0)
                     .addAllVideoFormatCapabilities(
-                        VideoFormatCapability.VideoCodec.entries.map {
+                        VideoCodec.entries.filter { it != VideoCodec.UNKNOWN_CODEC }.map {
                             VideoFormatCapability.newBuilder()
                                 .setVideoCodec(it.number)
                                 .setIs10BitSupported(true)
