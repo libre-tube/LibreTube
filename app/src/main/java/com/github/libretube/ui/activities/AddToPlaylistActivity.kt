@@ -9,9 +9,11 @@ import com.github.libretube.R
 import com.github.libretube.api.MediaServiceRepository
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
+import com.github.libretube.enums.SyncServerType
 import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.IntentHelper
 import com.github.libretube.helpers.PreferenceHelper
+import com.github.libretube.repo.UserDataRepositoryHelper
 import com.github.libretube.ui.base.BaseActivity
 import com.github.libretube.ui.dialogs.AddToPlaylistDialog
 import kotlinx.coroutines.Dispatchers
@@ -39,7 +41,13 @@ class AddToPlaylistActivity : BaseActivity() {
         ) { _, _ -> finish() }
 
         lifecycleScope.launch(Dispatchers.IO) {
-            val videoInfo = if (PreferenceHelper.getToken().isEmpty()) {
+            // Only Piped can add a video to a playlist by ID alone; the local repository and
+            // LibreTube Sync Server need the full video metadata.
+            val isPipedLoggedIn = UserDataRepositoryHelper.syncServerType == SyncServerType.PIPED &&
+                PreferenceHelper.getToken().isNotEmpty()
+            val videoInfo = if (isPipedLoggedIn) {
+                StreamItem(videoId)
+            } else {
                 try {
                     MediaServiceRepository.instance.getStreams(videoId).toStreamItem(videoId)
                 } catch (e: Exception) {
@@ -49,8 +57,6 @@ class AddToPlaylistActivity : BaseActivity() {
                     }
                     return@launch
                 }
-            } else {
-                StreamItem(videoId)
             }
 
             withContext(Dispatchers.Main) {
