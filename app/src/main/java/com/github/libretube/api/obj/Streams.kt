@@ -45,16 +45,26 @@ data class Streams(
     var relatedStreams: List<StreamItem> = emptyList(),
     val subtitles: List<Subtitle> = emptyList(),
     val livestream: Boolean = false,
+    val isRecordedLivestream: Boolean = false,
     val proxyUrl: String? = null,
     val chapters: List<ChapterSegment> = emptyList(),
     val uploaderSubscriberCount: Long = 0,
     val previewFrames: List<PreviewFrames> = emptyList(),
     var isShort: Boolean = false,
     val serverAbrStreamingUrl: String? = null,
-    val videoPlaybackUstreamerConfig: String? = null
+    val videoPlaybackUstreamerConfig: String? = null,
 ): Parcelable {
     @IgnoredOnParcel
     val isLive = livestream || duration <= 0
+
+
+    /**
+     * Whether the stream is a regular video on demand (VOD).
+     *
+     * Livestream recordings remain classified as non-VOD content during the
+     * post-live phase while they are processed.
+     */
+    fun isOnDemandVideo() = !isLive && !isRecordedLivestream
 
     fun toDownloadItems(downloadData: DownloadData): List<DownloadItem> {
         val (id, videoFormat, videoQuality, audioFormat, audioQuality, audioTrackLocale, subCode) = downloadData
