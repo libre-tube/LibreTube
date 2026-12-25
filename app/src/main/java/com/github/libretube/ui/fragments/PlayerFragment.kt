@@ -314,29 +314,6 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
             }
         }
 
-        override fun onPlaylistMetadataChanged(mediaMetadata: MediaMetadata) {
-            super.onPlaylistMetadataChanged(mediaMetadata)
-
-            mediaMetadata.extras?.getString(IntentData.videoId)?.let {
-                videoId = it
-                if (_binding != null) playerBackgroundBinding.autoplayCountdown.cancelAndHideCountdown()
-
-                // fix: if the fragment is recreated, play the current video, and not the initial one
-                arguments?.run {
-                    val playerData =
-                        parcelable<PlayerData>(IntentData.playerData)!!.copy(videoId = videoId)
-                    putParcelable(IntentData.playerData, playerData)
-                }
-            }
-
-            // JSON-encode as work-around for https://github.com/androidx/media/issues/564
-            val segments: List<Segment>? =
-                mediaMetadata.extras?.getString(IntentData.segments)?.let {
-                    JsonHelper.json.decodeFromString(it)
-                }
-            viewModel.segments.postValue(segments.orEmpty())
-        }
-
         override fun onPlayerError(error: PlaybackException) {
             super.onPlayerError(error)
             disableController()
@@ -364,6 +341,27 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                     toggleVideoInfoVisibility(false)
                     disableController()
                     binding.titleTextView.text = ""
+
+                    args.getString(IntentData.videoId)!!.let {
+                        videoId = it
+                        if (_binding != null) playerBackgroundBinding.autoplayCountdown.cancelAndHideCountdown()
+
+                        // fixes: if the fragment is recreated, play the current video, and not the initial one
+                        arguments?.run {
+                            val playerData =
+                                parcelable<PlayerData>(IntentData.playerData)!!.copy(videoId = videoId)
+                            putParcelable(IntentData.playerData, playerData)
+                        }
+                    }
+                }
+
+                AbstractPlayerService.ON_SPONSORBLOCK_SEGMENTS_LOADED_CALLBACK -> {
+                    // JSON-encode as work-around for https://github.com/androidx/media/issues/564
+                    val segments: List<Segment>? =
+                        args.getString(IntentData.segments)?.let {
+                            JsonHelper.json.decodeFromString(it)
+                        }
+                    viewModel.segments.postValue(segments.orEmpty())
                 }
             }
             return super.onCustomCommand(controller, command, args)
