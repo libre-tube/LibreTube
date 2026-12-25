@@ -5,6 +5,7 @@ import com.github.libretube.db.obj.DownloadItem
 import com.github.libretube.enums.FileType
 import com.github.libretube.extensions.toLocalDate
 import com.github.libretube.json.SafeInstantSerializer
+import com.github.libretube.obj.StreamType
 import com.github.libretube.parcelable.DownloadData
 import kotlinx.datetime.Instant
 import kotlinx.parcelize.IgnoredOnParcel
@@ -44,8 +45,7 @@ data class Streams(
     val videoStreams: List<PipedStream> = emptyList(),
     var relatedStreams: List<StreamItem> = emptyList(),
     val subtitles: List<Subtitle> = emptyList(),
-    val livestream: Boolean = false,
-    val isRecordedLivestream: Boolean = false,
+    val streamType: StreamType = StreamType.VOD,
     val proxyUrl: String? = null,
     val chapters: List<ChapterSegment> = emptyList(),
     val uploaderSubscriberCount: Long = 0,
@@ -55,16 +55,7 @@ data class Streams(
     val videoPlaybackUstreamerConfig: String? = null,
 ): Parcelable {
     @IgnoredOnParcel
-    val isLive = livestream || duration <= 0
-
-
-    /**
-     * Whether the stream is a regular video on demand (VOD).
-     *
-     * Livestream recordings remain classified as non-VOD content during the
-     * post-live phase while they are processed.
-     */
-    fun isOnDemandVideo() = !isLive && !isRecordedLivestream
+    val isLive = streamType == StreamType.LIVE || duration <= 0
 
     fun toDownloadItems(downloadData: DownloadData): List<DownloadItem> {
         val (id, videoFormat, videoQuality, audioFormat, audioQuality, audioTrackLocale, subCode) = downloadData
