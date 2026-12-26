@@ -14,11 +14,9 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.room.withTransaction
 import com.github.libretube.R
 import com.github.libretube.databinding.FragmentWatchHistoryBinding
 import com.github.libretube.db.DatabaseHolder.Database
-import com.github.libretube.db.obj.WatchHistoryItem
 import com.github.libretube.enums.WatchHistoryStatus
 import com.github.libretube.extensions.ceilHalf
 import com.github.libretube.extensions.dpToPx
