@@ -182,7 +182,8 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
                 val exoPlayer = exoPlayer ?: return
 
                 val captionId = args.getString(PlayerCommand.SET_CAPTION_TRACK.name)
-                val caption = PlayerHelper.getCaptionTracks(exoPlayer).firstOrNull { it.id == captionId }
+                val caption =
+                    PlayerHelper.getCaptionTracks(exoPlayer).firstOrNull { it.id == captionId }
 
                 trackSelector?.updateParameters {
                     val enableCaptions = caption != null
@@ -264,13 +265,6 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         exoPlayer?.clearMediaItems()
         exoPlayer?.prepare()
 
-        sessions.forEach {
-            it.broadcastCustomCommand(
-                onNavigateVideoActionCallbackCommand,
-                Bundle.EMPTY
-            )
-        }
-
         this.videoId = videoId
 
         CoroutineScope(Dispatchers.IO).launch {
@@ -282,10 +276,15 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         sponsorBlockSegments = segments
         if (!PlayerHelper.sponsorBlockEnabled) return
 
-        updatePlaylistMetadata {
-            // JSON-encode as work-around for https://github.com/androidx/media/issues/564
-            val segments = JsonHelper.json.encodeToString(sponsorBlockSegments)
-            setExtras(bundleOf(IntentData.segments to segments))
+        val segmentsBundle = Bundle().apply {
+            putString(
+                IntentData.segments,
+                // JSON-encode as work-around for https://github.com/androidx/media/issues/564
+                JsonHelper.json.encodeToString(segments)
+            )
+        }
+        sessions.forEach {
+            it.broadcastCustomCommand(onSponsorBlockSegmentsLoadedCommand, segmentsBundle)
         }
 
         checkForSegments()
@@ -303,21 +302,15 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
             sponsorBlockConfig
         ) ?: return
 
-        if (sbSkipOption in arrayOf(SbSkipOptions.AUTOMATIC, SbSkipOptions.AUTOMATIC_ONCE) && sponsorBlockAutoSkip) {
+        if (sbSkipOption in arrayOf(
+                SbSkipOptions.AUTOMATIC,
+                SbSkipOptions.AUTOMATIC_ONCE
+            ) && sponsorBlockAutoSkip
+        ) {
             exoPlayer?.seekTo(currentSegment.segmentStartAndEnd.second.toLong() * 1000)
             currentSegment.skipped = true
 
             if (PlayerHelper.sponsorBlockNotifications) toastFromMainThread(R.string.segment_skipped)
-        }
-    }
-
-    protected fun updatePlaylistMetadata(updateAction: MediaMetadata.Builder.() -> Unit) {
-        handler.post {
-            exoPlayer?.playlistMetadata = MediaMetadata.Builder()
-                .apply(updateAction)
-                // send a unique timestamp to notify that the metadata changed, even if playing the same video twice
-                .setTrackNumber(System.currentTimeMillis().mod(Int.MAX_VALUE))
-                .build()
         }
     }
 
@@ -446,8 +439,11 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
     open suspend fun startPlayback() {
         isTransitioning = true
 
-        updatePlaylistMetadata {
-            setExtras(bundleOf(IntentData.videoId to videoId))
+        sessions.forEach {
+            it.broadcastCustomCommand(
+                onNavigateVideoActionCallbackCommand,
+                Bundle().apply { putString(IntentData.videoId, videoId) }
+            )
         }
     }
 
@@ -570,6 +566,8 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         private const val RUN_PLAYER_COMMAND_ACTION = "run_player_command_action"
         private const val RELOAD_VIDEO_ACTION = "reload_video_action"
         const val ON_NAVIGATE_VIDEO_ACTION_CALLBACK = "on_navigate_video_action_callback"
+        const val ON_SPONSORBLOCK_SEGMENTS_LOADED_CALLBACK =
+            "on_sponsorblock_segments_loaded_callback"
 
         val startServiceCommand = SessionCommand(START_SERVICE_ACTION, Bundle.EMPTY)
         val stopServiceCommand = SessionCommand(STOP_SERVICE_ACTION, Bundle.EMPTY)
@@ -577,6 +575,11 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         val reloadVideoActionCommand = SessionCommand(RELOAD_VIDEO_ACTION, Bundle.EMPTY)
         val onNavigateVideoActionCallbackCommand = SessionCommand(
             ON_NAVIGATE_VIDEO_ACTION_CALLBACK,
+            Bundle.EMPTY
+        )
+
+        val onSponsorBlockSegmentsLoadedCommand = SessionCommand(
+            ON_SPONSORBLOCK_SEGMENTS_LOADED_CALLBACK,
             Bundle.EMPTY
         )
     }
