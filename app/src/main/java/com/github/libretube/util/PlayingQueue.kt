@@ -10,8 +10,10 @@ import com.github.libretube.extensions.runCatchingIO
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.obj.ChannelIdentifier
-import com.github.libretube.util.PlayingQueue.queueMode
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import java.util.Collections
 
 object PlayingQueue {
@@ -20,6 +22,9 @@ object PlayingQueue {
     private var currentStream: StreamItem? = null
 
     private val queueJobs = mutableListOf<Job>()
+
+    private val _autoPlayVisible = MutableStateFlow(true)
+    val autoPlayVisible: StateFlow<Boolean> = _autoPlayVisible.asStateFlow()
 
     /**
      * Current use case of the queue. Do NOT add any offline videos while the [queueMode] is online
@@ -34,6 +39,11 @@ object PlayingQueue {
             PlayerHelper.repeatMode = value
         }
 
+    /** Updates the visibility of the [autoPlayVisible] state flow */
+    private fun updateAutoPlayVisibility() {
+        _autoPlayVisible.value = !hasNext()
+    }
+
     private fun clearJobs() {
         queueJobs.forEach {
             it.cancel()
@@ -45,6 +55,7 @@ object PlayingQueue {
         clearJobs()
         queue.clear()
         currentStream = null
+        updateAutoPlayVisibility()
     }
 
     /**
@@ -57,6 +68,8 @@ object PlayingQueue {
         synchronized(queue) {
             val newQueue = queue.filterIndexed { index, item -> index <= currentIndex() }
             setStreams(newQueue)
+
+            updateAutoPlayVisibility()
         }
     }
 
@@ -69,6 +82,8 @@ object PlayingQueue {
 
             queue.remove(stream)
             queue.add(stream)
+
+            updateAutoPlayVisibility()
         }
     }
 
@@ -76,6 +91,8 @@ object PlayingQueue {
         if (currentStream == streamItem) return
         if (queue.contains(streamItem)) queue.remove(streamItem)
         queue.add(currentIndex() + 1, streamItem)
+
+        updateAutoPlayVisibility()
     }
 
     // return the next item, or if repeating enabled and no video left, the first one of the queue
@@ -106,6 +123,8 @@ object PlayingQueue {
         currentStream = streamItem
 
         if (!contains(streamItem)) add(streamItem)
+
+        updateAutoPlayVisibility()
     }
 
     fun isNotEmpty() = queue.isNotEmpty()
@@ -133,15 +152,18 @@ object PlayingQueue {
         queue.clear()
 
         queue.addAll(streams)
+        updateAutoPlayVisibility()
     }
 
     fun remove(index: Int) = synchronized(queue) {
         queue.removeAt(index)
+        updateAutoPlayVisibility()
         return@synchronized
     }
 
     fun move(from: Int, to: Int) = synchronized(queue) {
         queue.move(from, to)
+        updateAutoPlayVisibility()
     }
 
     /**
