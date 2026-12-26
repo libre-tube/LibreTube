@@ -7,6 +7,7 @@ open class BottomSheetItem(
     @get:DrawableRes @field:DrawableRes
     val drawable: Int? = null,
     val getCurrent: () -> BottomSheetItemTitle? = { null },
+    val id: Int = title.hashCode(),
     val isSelected: Boolean = false,
     val onClick: () -> Unit = {},
 )
