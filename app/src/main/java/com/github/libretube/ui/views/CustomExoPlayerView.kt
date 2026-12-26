@@ -28,6 +28,7 @@ import androidx.core.view.marginStart
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.findViewTreeLifecycleOwner
+import androidx.lifecycle.viewModelScope
 import androidx.media3.common.C
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
@@ -84,6 +85,7 @@ import com.github.libretube.ui.sheets.SleepTimerSheet
 import com.github.libretube.ui.sheets.StatsSheet
 import com.github.libretube.ui.tools.SleepTimer
 import com.github.libretube.util.PlayingQueue
+import kotlinx.coroutines.launch
 import java.util.Locale
 import kotlin.math.ceil
 
@@ -248,6 +250,12 @@ class CustomExoPlayerView(
 
         binding.autoPlay.setOnCheckedChangeListener { _, isChecked ->
             PlayerHelper.autoPlayEnabled = isChecked
+        }
+
+        playerViewModel.viewModelScope.launch {
+            PlayingQueue.autoPlayVisible.collect { visible ->
+                binding.autoPlay.isVisible = visible
+            }
         }
 
         // restore the duration type from the previous session

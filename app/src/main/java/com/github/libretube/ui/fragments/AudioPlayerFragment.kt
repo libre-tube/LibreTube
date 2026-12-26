@@ -20,6 +20,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.commit
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.viewModelScope
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
@@ -143,6 +144,12 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         binding.autoPlay.isChecked = PlayerHelper.autoPlayEnabled
         binding.autoPlay.setOnCheckedChangeListener { _, isChecked ->
             PlayerHelper.autoPlayEnabled = isChecked
+        }
+
+        viewModel.viewModelScope.launch {
+            PlayingQueue.autoPlayVisible.collect { visible ->
+                binding.autoPlay.isVisible = visible
+            }
         }
 
         binding.prev.setOnClickListener {
