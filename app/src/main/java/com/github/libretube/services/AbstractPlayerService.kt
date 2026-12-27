@@ -44,6 +44,7 @@ import com.github.libretube.util.DefaultTrackSelectorWithAudioQualitySupport
 import com.github.libretube.util.NowPlayingNotification
 import com.github.libretube.util.PlayingQueue
 import com.github.libretube.util.PlayingQueueMode
+import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -371,14 +372,21 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
 
     abstract suspend fun onServiceCreated(args: Bundle)
 
-    override fun onConnect(
+    // switched to `onConnect**Async**`, because apparently
+    // media3 decided to deprecate `onConnect` in a minor bump
+    override fun onConnectAsync(
         session: MediaSession,
         controller: MediaSession.ControllerInfo
-    ): MediaSession.ConnectionResult {
-        val connectionResult = super.onConnect(session, controller)
+    ): ListenableFuture<MediaSession.ConnectionResult> {
+        // super.onConnectAsync is literally this anyway, with an added annoying
+        // `Futures.immediateFuture(...)` (because this override's signature is
+        // non-`suspend`.
+        val defaults = MediaSession.ConnectionResult
+            .AcceptedResultBuilder(session, controller)
+            .build()
 
         val mediaNotificationSessionCommands =
-            connectionResult.availableSessionCommands.buildUpon()
+            defaults.availableSessionCommands.buildUpon()
                 .also { builder ->
                     builder.addSessionCommands(
                         listOf(
@@ -391,15 +399,16 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
                 }
                 .build()
 
-        val playerCommands = connectionResult.availablePlayerCommands.buildUpon()
+        val playerCommands = defaults.availablePlayerCommands.buildUpon()
             .add(Player.COMMAND_SEEK_TO_NEXT)
             .add(Player.COMMAND_SEEK_TO_PREVIOUS)
             .build()
-
-        return MediaSession.ConnectionResult.AcceptedResultBuilder(session)
+        // again, copy super.onConnectAsync's `Futures.immediateFuture(...)` to
+        // convert output from `T` to `ListenableFuture<T>`
+        return Futures.immediateFuture(MediaSession.ConnectionResult.AcceptedResultBuilder(session, controller)
             .setAvailableSessionCommands(mediaNotificationSessionCommands)
             .setAvailablePlayerCommands(playerCommands)
-            .build()
+            .build())
     }
 
     @OptIn(UnstableApi::class)
@@ -486,7 +495,18 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         return super.onMediaButtonEvent(session, controllerInfo, intent)
     }
 
+    // media3@1.11 doesn't like it when `onDestroy` is called more than once.
+    // this causes a
+    // java.lang.IllegalStateException: State is 'DESTROYED' and cannot be moved to `CREATED`
+    // , so a lock is used to make sure `super.onDestroy()` is only called once.
+    private var isDestroyed = false
     override fun onDestroy() {
+        if (isDestroyed) return
+        isDestroyed = true
+        // also, android doesn't like it if `super.onDestroy()` is not called directly
+        // from the override, so I moved it out of the `handler.postDelayed`.
+        super.onDestroy()
+
         // wait for a short time before killing the mediaSession
         // as the playerController must be released before we finish the session
         // otherwise there would be a
@@ -513,8 +533,6 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
 
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
-
-            super.onDestroy()
         }
     }
 

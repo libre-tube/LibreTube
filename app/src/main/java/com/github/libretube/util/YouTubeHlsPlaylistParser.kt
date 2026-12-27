@@ -104,7 +104,9 @@ class YoutubeHlsPlaylistParser : ParsingLoadable.Parser<HlsPlaylist> {
             hlsMultivariantPlaylist.muxedCaptionFormats,
             hlsMultivariantPlaylist.hasIndependentSegments,
             hlsMultivariantPlaylist.variableDefinitions,
-            hlsMultivariantPlaylist.sessionKeyDrmInitData
+            hlsMultivariantPlaylist.sessionKeyDrmInitData,
+            // Look! A new argument from media3@1.11!
+            hlsMultivariantPlaylist.contentSteeringInfo
         )
     }
 
@@ -156,6 +158,7 @@ class YoutubeHlsPlaylistParser : ParsingLoadable.Parser<HlsPlaylist> {
                 ),
                 it.groupId,
                 it.name,
+                it.stableRenditionId,
             )
         }
     }
