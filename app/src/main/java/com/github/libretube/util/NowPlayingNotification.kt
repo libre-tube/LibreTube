@@ -67,4 +67,6 @@ class NowPlayingNotification(
         runCatching { handlePlayerAction(PlayerEvent.valueOf(action)) }
         return true
     }
+
+    override fun getNotificationChannelInfo() = nProvider.notificationChannelInfo
 }
