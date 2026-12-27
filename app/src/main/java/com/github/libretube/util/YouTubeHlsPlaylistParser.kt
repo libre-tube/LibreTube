@@ -105,7 +105,6 @@ class YoutubeHlsPlaylistParser : ParsingLoadable.Parser<HlsPlaylist> {
             hlsMultivariantPlaylist.hasIndependentSegments,
             hlsMultivariantPlaylist.variableDefinitions,
             hlsMultivariantPlaylist.sessionKeyDrmInitData,
-            // Look! A new argument from media3@1.11!
             hlsMultivariantPlaylist.contentSteeringInfo
         )
     }

@@ -372,15 +372,10 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
 
     abstract suspend fun onServiceCreated(args: Bundle)
 
-    // switched to `onConnect**Async**`, because apparently
-    // media3 decided to deprecate `onConnect` in a minor bump
     override fun onConnectAsync(
         session: MediaSession,
         controller: MediaSession.ControllerInfo
     ): ListenableFuture<MediaSession.ConnectionResult> {
-        // super.onConnectAsync is literally this anyway, with an added annoying
-        // `Futures.immediateFuture(...)` (because this override's signature is
-        // non-`suspend`.
         val defaults = MediaSession.ConnectionResult
             .AcceptedResultBuilder(session, controller)
             .build()
@@ -403,8 +398,6 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
             .add(Player.COMMAND_SEEK_TO_NEXT)
             .add(Player.COMMAND_SEEK_TO_PREVIOUS)
             .build()
-        // again, copy super.onConnectAsync's `Futures.immediateFuture(...)` to
-        // convert output from `T` to `ListenableFuture<T>`
         return Futures.immediateFuture(MediaSession.ConnectionResult.AcceptedResultBuilder(session, controller)
             .setAvailableSessionCommands(mediaNotificationSessionCommands)
             .setAvailablePlayerCommands(playerCommands)
@@ -495,17 +488,14 @@ abstract class AbstractPlayerService : MediaLibraryService(), MediaLibrarySessio
         return super.onMediaButtonEvent(session, controllerInfo, intent)
     }
 
-    // media3@1.11 doesn't like it when `onDestroy` is called more than once.
-    // this causes a
+    // on media3@1.11, calling `onDestroy` more than once causes a
     // java.lang.IllegalStateException: State is 'DESTROYED' and cannot be moved to `CREATED`
-    // , so a lock is used to make sure `super.onDestroy()` is only called once.
+    // , so a lock is used to make sure `super.onDestroy()` is exactly called once.
     private var isDestroyed = false
     override fun onDestroy() {
         if (isDestroyed) return
-        isDestroyed = true
-        // also, android doesn't like it if `super.onDestroy()` is not called directly
-        // from the override, so I moved it out of the `handler.postDelayed`.
         super.onDestroy()
+        isDestroyed = true
 
         // wait for a short time before killing the mediaSession
         // as the playerController must be released before we finish the session

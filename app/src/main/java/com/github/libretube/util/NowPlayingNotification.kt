@@ -68,7 +68,5 @@ class NowPlayingNotification(
         return true
     }
 
-    override fun getNotificationChannelInfo(): MediaNotification.Provider.NotificationChannelInfo {
-        return nProvider.notificationChannelInfo
-    }
+    override fun getNotificationChannelInfo() = nProvider.notificationChannelInfo
 }
