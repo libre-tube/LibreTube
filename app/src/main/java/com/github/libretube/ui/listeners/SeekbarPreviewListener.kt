@@ -1,10 +1,10 @@
 package com.github.libretube.ui.listeners
 
-import android.os.Build
 import android.text.format.DateUtils
-import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup.MarginLayoutParams
+import androidx.core.view.HapticFeedbackConstantsCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.isGone
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
@@ -119,7 +119,8 @@ class SeekbarPreviewListener(
 
         if (chapterIndex != currentChapterIndex) {
             currentChapterIndex = chapterIndex
-            playerBinding.seekbarPreviewChapterName.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+            ViewCompat.performHapticFeedback(playerBinding.seekbarPreviewChapterName,
+                HapticFeedbackConstantsCompat.SEGMENT_FREQUENT_TICK)
         }
     }
 
