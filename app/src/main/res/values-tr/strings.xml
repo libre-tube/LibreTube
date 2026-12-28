@@ -445,8 +445,6 @@
     <string name="add_to_group">Gruba ekle</string>
     <string name="uptime">%%%.2f çalışma zamanı</string>
     <string name="grid_landscape">Sütun sayısı (yatay)</string>
-    <string name="rich_caption_rendering">Zengin altyazı oluşturma</string>
-    <string name="rich_caption_rendering_summary">Daha zengin ve kişiselleştirilmiş bir deneyim için web altyazılarını oluşturun</string>
     <string name="copy_tooltip">Kopyala</string>
     <string name="change">Değiştir</string>
     <string name="change_instance">Örneği değiştir</string>

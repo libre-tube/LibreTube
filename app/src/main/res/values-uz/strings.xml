@@ -121,8 +121,6 @@
     <string name="enabled">Yoqilgan</string>
     <string name="disabled">O‘chirilgan</string>
     <string name="playOnBackground">Orqa fonda ijro etish</string>
-    <string name="rich_caption_rendering">Kengaytirilgan subtitrlar</string>
-    <string name="rich_caption_rendering_summary">Boyroq va moslashtirilgan tajriba uchun veb-subtitrlar</string>
     <string name="captions">Subtitrlar</string>
     <string name="none">Yo‘q</string>
     <string name="general">Umumiy</string>

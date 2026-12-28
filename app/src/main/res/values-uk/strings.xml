@@ -446,8 +446,6 @@
     <string name="start_sleep_timer">Запустити таймер сну</string>
     <string name="add_to_group">Додати до групи</string>
     <string name="uptime">Час онлайн %.2f%%</string>
-    <string name="rich_caption_rendering">Просунуті субтитри</string>
-    <string name="rich_caption_rendering_summary">Відображати вебсубтитри для підтримки розширених можливостей та налаштувань</string>
     <string name="grid_landscape">Колонки сітки (альбомна орієнтація)</string>
     <string name="copy_tooltip">Копіювати</string>
     <string name="change_instance">Змінити сервер</string>

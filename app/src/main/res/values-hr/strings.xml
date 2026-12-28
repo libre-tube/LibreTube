@@ -189,8 +189,6 @@
     <string name="watch_positions_title">Zapamćene pozicije reprodukcije</string>
     <string name="reset_watch_positions">Ponovno postavljanje</string>
     <string name="system_caption_style">Stil natpisa sustava</string>
-    <string name="rich_caption_rendering">Bogato iscrtavanje natpisa</string>
-    <string name="rich_caption_rendering_summary">Prikažite web-titlove za bogatije i prilagođeno iskustvo</string>
     <string name="captions">Natpisi</string>
     <string name="none">Nijedan</string>
     <string name="general_summary">Preuzimanja i ušteda podataka</string>

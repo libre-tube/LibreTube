@@ -158,7 +158,6 @@
     <string name="copied_to_clipboard">S\'ha copiat al porta-retalls</string>
     <string name="default_subtitle_language">Idioma dels subtítols</string>
     <string name="network_metered">Mesurat</string>
-    <string name="rich_caption_rendering">Renderitzat de subtítols enriquits</string>
     <string name="portrait">Vertical</string>
     <string name="history_summary">Historial de cerques i visualitzacions</string>
     <string name="auto_rotation">Rotació automàtica</string>
@@ -178,7 +177,6 @@
     <string name="restore">Restaura</string>
     <string name="none">Cap</string>
     <string name="open_copied">Obre</string>
-    <string name="rich_caption_rendering_summary">Renderitza subtítols web per a obtenir una experiència més rica i personalitzada</string>
     <string name="chapters">Capítols</string>
     <string name="resume">Reprèn</string>
     <string name="audio_video">Àudio i vídeo</string>

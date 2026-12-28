@@ -443,8 +443,6 @@
     <string name="finished">ସମାପ୍ତ</string>
     <string name="no_segments_found">ଏହି ଭିଡିଓ ପାଇଁ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବିଭାଗ ନାହିଁ ।</string>
     <string name="add_to_group">ସମୂହରେ ଯୋଗ କରନ୍ତୁ</string>
-    <string name="rich_caption_rendering">ସମୃଦ୍ଧ ଶୀର୍ଷକ ଚିତ୍ରଣ</string>
-    <string name="rich_caption_rendering_summary">ଅଧିକ ସମୃଦ୍ଧ ଏବଂ ଇଚ୍ଛାମୁତାବକ ଅନୁଭୂତି ପାଇଁ ୱେବ କ୍ୟାପ୍ସନ ପ୍ରଦାନ କରନ୍ତୁ</string>
     <string name="uptime">%.2f%% ଅପଟାଇମ</string>
     <string name="grid_landscape">ଗ୍ରୀଡ ସ୍ତମ୍ଭ (ଦୃଶ୍ୟପଟ)</string>
     <string name="copy_tooltip">ନକଲ କରନ୍ତୁ</string>

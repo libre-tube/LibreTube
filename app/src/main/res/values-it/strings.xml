@@ -445,8 +445,6 @@
     <string name="start_sleep_timer">Avvia timer per dormire</string>
     <string name="add_to_group">Aggiungi al gruppo</string>
     <string name="uptime">%.2f%% disponibile</string>
-    <string name="rich_caption_rendering">Rendering ricco dei sottotitoli</string>
-    <string name="rich_caption_rendering_summary">Rendering dei sottotitoli web per un\'esperienza più ricca e personalizzata</string>
     <string name="grid_landscape">Colonne della griglia (orizzontale)</string>
     <string name="copy_tooltip">Copia</string>
     <string name="change_instance">Cambia istanza</string>

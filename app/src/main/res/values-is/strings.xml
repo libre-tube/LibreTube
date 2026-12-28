@@ -466,8 +466,6 @@
     <string name="legacyIcon">Eldra vandfundið</string>
     <string name="fireIcon">Glæstur eldur</string>
     <string name="dearrow_summary">Sýna nákvæmari og minna áberandi titla og smámyndir. Eykur hleðslutíma</string>
-    <string name="rich_caption_rendering">Flókin myndgerð skýringartexta</string>
-    <string name="rich_caption_rendering_summary">Myndgera skýringartexta í vefstíl fyrir ríkulegri og sérsníðanlega framsetningu</string>
     <string name="sb_custom_colors_summary">Víxlar sérsniðnum litahlutum af/á fyrir SponsorBlock-hluta</string>
     <string name="enqueueing_playlist_download">Set myndskeið í niðurhalsröð fyrir spilunarlistann %1$s</string>
     <string name="download_playlist_note">Veldu mestu hljóð- og myndgæði til að sækja. Skjátextar verða einungis sóttir ef þeir eru tiltækir.</string>

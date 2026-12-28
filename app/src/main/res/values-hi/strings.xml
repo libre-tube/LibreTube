@@ -444,8 +444,6 @@
     <string name="no_segments_found">इस वीडियो के लिए अभी तक कोई सेगमेंट नहीं हैं।</string>
     <string name="add_to_group">ग्रुप में जोड़ें</string>
     <string name="uptime">%.2f%% अपटाइम</string>
-    <string name="rich_caption_rendering">रिच कैप्शन प्रतिपादन</string>
-    <string name="rich_caption_rendering_summary">अधिक समृद्ध और अनुकूलित अनुभव के लिए वेब कैप्शन प्रस्तुत करें</string>
     <string name="grid_landscape">ग्रिड कॉलम (लैंडसकेप)</string>
     <string name="copy_tooltip">कॉपी करें</string>
     <string name="change_instance">इंसटैंस बदलें</string>

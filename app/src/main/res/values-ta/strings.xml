@@ -144,7 +144,6 @@
     <string name="pure_theme_summary">தூய வெள்ளை/கருப்பு கருப்பொருள்</string>
     <string name="reset_watch_positions">மீட்டமை</string>
     <string name="system_caption_style">கணினி தலைப்பு பாணி</string>
-    <string name="rich_caption_rendering_summary">மிகவும் பணக்கார மற்றும் தனிப்பயனாக்கப்பட்ட அனுபவத்திற்கு வலை தலைப்புகளை வழங்கவும்</string>
     <string name="captions">தலைப்புகள்</string>
     <string name="general">பொது</string>
     <string name="general_summary">பதிவிறக்கங்கள் மற்றும் தரவு சேமிப்பான்</string>
@@ -390,7 +389,6 @@
     <string name="download_channel_name">சேவையைப் பதிவிறக்கவும்</string>
     <string name="download_channel_description">மீடியாவைப் பதிவிறக்கும்போது அறிவிப்பைக் காட்டுகிறது.</string>
     <string name="push_channel_name">அறிவிப்பு தொழிலாளி</string>
-    <string name="rich_caption_rendering">பணக்கார தலைப்பு வழங்குதல்</string>
     <string name="resize_mode_fit">பொருத்தம்</string>
     <string name="tooltip_scroll_to_top">மேலே உருட்டவும்</string>
     <string name="category_sponsor_summary">கட்டண பதவி உயர்வு, கட்டண பரிந்துரைகள் மற்றும் நேரடி விளம்பரங்கள். காரணங்கள், படைப்பாளிகள், வலைத்தளங்கள் மற்றும் தயாரிப்புகளுக்கு தன்வய விளம்பர அல்லது இலவச உண்மையான கூச்சல்களுக்கு அல்ல</string>

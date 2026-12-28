@@ -418,8 +418,6 @@
     <string name="backup_restore_summary">Importér og eksportér abonnementer, playlister, …</string>
     <string name="export_playlists">Exportér playlister</string>
     <string name="import_playlists">Importér playlister</string>
-    <string name="rich_caption_rendering">Rig undertekst visning</string>
-    <string name="rich_caption_rendering_summary">Vis webundertekster for en mere rig og tilpasset oplevelse</string>
     <string name="delete">Slet fra downloads</string>
     <string name="skip_segment">Spring segment over</string>
     <string name="copy_tooltip">Kopiér</string>

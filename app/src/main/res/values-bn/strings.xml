@@ -332,8 +332,6 @@
     <string name="category_hook_summary">একই ভিডিওর পরবর্তী ঘটনা বা সিরিজের ভবিষ্যতের পর্বগুলির টিজিং বা বর্ণনা করে (প্রায়শই প্রথম দৃশ্য হিসাবে) দর্শকের দৃষ্টি আকর্ষণ করে এমন আখ্যানমূলক হুকগুলির জন্য</string>
     <string name="upcoming">আপকামিং</string>
     <string name="show_updates">স্বয়ংক্রিয়ভাবে আপডেটগুলি পরীক্ষা করুন</string>
-    <string name="rich_caption_rendering">সমৃদ্ধ ক্যাপশন রেন্ডারিং</string>
-    <string name="rich_caption_rendering_summary">আরও সমৃদ্ধ এবং কাস্টমাইজড অভিজ্ঞতার জন্য ওয়েব ক্যাপশন রেন্ডার করুন</string>
     <string name="checking_frequency_15_minutes">১৫ মিনিট</string>
     <string name="checking_frequency_30_minutes">৩০ মিনিট</string>
     <string name="checking_frequency_60_minutes">৬০ মিনিট</string>

@@ -92,13 +92,6 @@
             app:key="caption_settings"
             app:title="@string/caption_settings" />
 
-        <SwitchPreferenceCompat
-            android:icon="@drawable/ic_caption"
-            android:summary="@string/rich_caption_rendering_summary"
-            app:defaultValue="false"
-            app:key="rich_caption_rendering"
-            app:title="@string/rich_caption_rendering" />
-
         <com.github.libretube.ui.views.SliderPreference
             android:icon="@drawable/ic_text"
             android:key="captions_size"

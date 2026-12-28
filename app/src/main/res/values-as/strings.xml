@@ -211,8 +211,6 @@
     <string name="watch_positions_title">মনত ৰখা প্লেবেক অৱস্থান</string>
     <string name="reset_watch_positions">ৰিছেট</string>
     <string name="system_caption_style">চিষ্টেম কেপচন ষ্টাইল</string>
-    <string name="rich_caption_rendering">ৰিচ কেপচন ৰেণ্ডাৰিং</string>
-    <string name="rich_caption_rendering_summary">অধিক সমৃদ্ধ আৰু কাষ্টমাইজড অভিজ্ঞতাৰ বাবে ৱেব কেপচন ৰেণ্ডাৰ কৰক</string>
     <string name="captions">কেপচন</string>
     <string name="none">কোনো নাই</string>
     <string name="general">সাধাৰণ</string>

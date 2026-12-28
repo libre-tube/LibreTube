@@ -444,8 +444,6 @@
     <string name="finished">Terminé</string>
     <string name="no_segments_found">Il n’y a pas encore de segments pour cette vidéo.</string>
     <string name="add_to_group">Ajouter au groupe</string>
-    <string name="rich_caption_rendering">Sous-titres en texte enrichi</string>
-    <string name="rich_caption_rendering_summary">Afficher des sous-titres personnalisés (par ex. en gras ou avec une autre police)</string>
     <string name="uptime">%.2f%% d’utilisation</string>
     <string name="grid_landscape">Colonnes de la grille (paysage)</string>
     <string name="copy_tooltip">Copier</string>

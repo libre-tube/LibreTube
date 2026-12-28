@@ -444,8 +444,6 @@
     <string name="no_segments_found">Det finns inga segment för den här videon ännu.</string>
     <string name="add_to_group">Lägg till i grupp</string>
     <string name="uptime">%.2f %% drifttid</string>
-    <string name="rich_caption_rendering">Avancerad textning</string>
-    <string name="rich_caption_rendering_summary">Visa webbtextning med mer avancerad och anpassad formatering</string>
     <string name="grid_landscape">Rutnätskolumner (liggande)</string>
     <string name="copy_tooltip">Kopiera</string>
     <string name="change_instance">Byt instans</string>
