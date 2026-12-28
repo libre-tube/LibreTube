@@ -442,8 +442,6 @@
     <string name="downvote">کەمکردن</string>
     <string name="title">ناو</string>
     <string name="show_updates">پشکنین بۆ نوێکردنەوە بەخۆکاری</string>
-    <string name="rich_caption_rendering_summary">بەکارهێنانی شێوازی وێب بۆ ژێرنووسەکان بۆ زانیاری زیاتر و گونجاوتر</string>
-    <string name="rich_caption_rendering">مەودای ڕوونی ژێرنووس</string>
     <string name="delete_all">سەرجەم داگیراوەکان ئەسرێنەوە!</string>
     <string name="grid_landscape">ستوونەکانی خانەی خشتەیی (دۆخی ئاسۆیی ڕوونما)</string>
     <string name="upvote">زیادکردن</string>

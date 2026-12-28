@@ -446,8 +446,6 @@
     <string name="add_to_group">Додај у групу</string>
     <string name="uptime">Време рада: %.2f%%</string>
     <string name="grid_landscape">Мрежне колоне (водоравно)</string>
-    <string name="rich_caption_rendering">Напредни титлови</string>
-    <string name="rich_caption_rendering_summary">Приказивање веб-титлова за богатије и прилагођеније искуство</string>
     <string name="copy_tooltip">Копирај</string>
     <string name="change_instance">Промени инстанцу</string>
     <string name="change">Промени</string>

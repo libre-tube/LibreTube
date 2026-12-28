@@ -455,7 +455,6 @@
     <string name="time_in_minutes">Aika minuuteissa</string>
     <string name="add_to_group">Lisää ryhmään</string>
     <string name="grid_landscape">Ruudukon sarakkeet (vaaka)</string>
-    <string name="rich_caption_rendering">Rikas otteen renderöinti</string>
     <string name="show_updates">Tarkista päivitykset automaattisesti</string>
     <string name="import_temp_playlist">Tuodaanko väliaikainen soittolista?</string>
     <string name="contribute_to_dearrow">Tue DeArrow\'a</string>
@@ -509,7 +508,6 @@
     <string name="full_local_mode_desc">Nouda kaikki suoraan YouTubesta ilman, että käytetään Piped-sovellusta.</string>
     <string name="suggest_change_instance">Lataaminen kestää tavallista kauemmin. Harkitse instanssin vaihtamista</string>
     <string name="playback_pitch_semitone_error_input">Arvon tulee olla välillä -%1$.1f (pienin) ja %1$.1f (suurin)</string>
-    <string name="rich_caption_rendering_summary">Renderöi web-kaappaukset upeammaksi kokemukseksi</string>
     <string name="local_stream_extraction_summary">Nouda suoraan videon toiston tiedot YouTubesta ilman, että käytetään Piped-sovellusta.</string>
     <string name="show_updates_summary">Tarkista päivitykset automaattisesti joka kerta, kun sovellus käynnistetään.</string>
     <string name="dialog_play_offline_body">Haluaisitko toistaa videon tallennuskansiosta?</string>

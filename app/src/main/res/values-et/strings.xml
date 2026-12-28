@@ -285,8 +285,6 @@
     <string name="notification_time_summary">Piira ajavahemikku, millal kuvatakse teavitusi</string>
     <string name="layout">Paigutus</string>
     <string name="audio_track">Heliriba</string>
-    <string name="rich_caption_rendering">Vormindatud subtiitrid</string>
-    <string name="rich_caption_rendering_summary">Näita tiitreid kasutades täiendavaid vormindus- ja sisuedastusvõimalusi</string>
     <string name="playback_pitch">Helivaljus</string>
     <string name="sb_custom_colors">Kohandatud segmentide värvid</string>
     <string name="category_preview">Eelvaade/Sisukokkuvõte</string>

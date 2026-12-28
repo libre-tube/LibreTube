@@ -474,8 +474,6 @@
     <string name="segment">Segmento</string>
     <string name="category_hook_summary">Para ganchos/saludos narrativos que atrapan la atención del espectador (usualmente la primer escena) mostrando ciertas partes o describiendo eventos que sucederán luego en el mismo video o en futuros episodios en una serie</string>
     <string name="upcoming">Próximo</string>
-    <string name="rich_caption_rendering">Renderizando subtítulo detallado</string>
-    <string name="rich_caption_rendering_summary">Renderizar subtitulos web para una experience más personalizable y detallada</string>
     <string name="checking_frequency_15_minutes">15 minutos</string>
     <string name="checking_frequency_30_minutes">30 minutos</string>
     <string name="checking_frequency_60_minutes">60 minutos</string>

@@ -325,8 +325,6 @@
     <string name="pause">Sustabdyti</string>
     <string name="resume">Pratęsti</string>
     <string name="stop">Sustabdyti</string>
-    <string name="rich_caption_rendering">Turiningas antraščių atvaizdavimas</string>
-    <string name="rich_caption_rendering_summary">Atvaizduoti internetinius subtitrus detalesnei ir pritaikomai peržiūrai</string>
     <string name="best_quality">Geriausias</string>
     <string name="checking_frequency_15_minutes">15 minučių</string>
     <string name="checking_frequency_30_minutes">30 minučių</string>

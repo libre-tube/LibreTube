@@ -453,8 +453,6 @@
     <string name="default_language">Bawaan</string>
     <string name="download_playlist_note">Silakan pilih kualitas audio/video untuk diunduh. Takarir akan diunduh jika tersedia.</string>
     <string name="enqueueing_playlist_download">Mengantrekan video untuk diunduh dari daftar putar %1$s</string>
-    <string name="rich_caption_rendering">Perenderan takarir kaya</string>
-    <string name="rich_caption_rendering_summary">Render takarir web untuk pengalaman yang lebih kaya dan terkustomisasi</string>
     <string name="gestures">Gestur</string>
     <string name="grid_landscape">Kolom kisi (lanskap)</string>
     <string name="comments_count">Komentar (%1$s)</string>

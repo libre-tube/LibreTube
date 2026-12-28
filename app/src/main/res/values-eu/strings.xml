@@ -292,8 +292,6 @@
     <string name="grid_landscape">Lauki-sareko zutabeak (horizontala)</string>
     <string name="download_completed">Deskargatua</string>
     <string name="resume">Berrabiarazi</string>
-    <string name="rich_caption_rendering">Azpititulu aberatseko errenderizatua</string>
-    <string name="rich_caption_rendering_summary">Web azpitituluak errenderizatzea, esperientzia aberatsago eta pertsonalizatuago baterako</string>
     <string name="download_paused">Deskarga gelditua</string>
     <string name="pause">Gelditu</string>
     <string name="donate">Ekarpena egin</string>

@@ -446,8 +446,6 @@
     <string name="uptime">%.2f%% beschikbaar</string>
     <string name="grid_landscape">Raster­kolommen (landschap)</string>
     <string name="copy_tooltip">Kopiëren</string>
-    <string name="rich_caption_rendering">Rijke weergave van bijschriften</string>
-    <string name="rich_caption_rendering_summary">Geef web­bijschriften weer voor een rijkere en persoonlijkere ervaring</string>
     <string name="change_instance">Instantie wijzigen</string>
     <string name="suggest_change_instance">Laden duurt langer dan normaal; overweeg een andere instantie te gebruiken.</string>
     <string name="change">Wijzigen</string>

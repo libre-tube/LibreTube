@@ -445,8 +445,6 @@
     <string name="disable_sleep_timer">Выключыць таймер сну</string>
     <string name="start_sleep_timer">Запусціць таймер сну</string>
     <string name="add_to_group">Дадаць у групу</string>
-    <string name="rich_caption_rendering">Прасунутыя субтытры</string>
-    <string name="rich_caption_rendering_summary">Адмалёўваць субтытры вэб-рухавічком для падтрымкі пашыраных магчымасцяў і налад</string>
     <string name="uptime">Час онлайн %.2f%%</string>
     <string name="grid_landscape">Стоўбцы (ў гарызантальным рэжыме)</string>
     <string name="copy_tooltip">Капіяваць</string>

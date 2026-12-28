@@ -442,8 +442,6 @@
     <string name="start_sleep_timer">آغاز شمارش معکوس خواب</string>
     <string name="finished">پایان یافته</string>
     <string name="no_segments_found">هنوز بخشی برای این ویدیو وجود ندارد.</string>
-    <string name="rich_caption_rendering">پرداخت زیرنویس غنی</string>
-    <string name="rich_caption_rendering_summary">پرداخت زیرنویس وب برای تجربهٔ غنی‌تر ‌و شخصی‌تر</string>
     <string name="add_to_group">افزودن به گروه</string>
     <string name="grid_landscape">ستون‌های شبکه‌ای (افقی)</string>
     <string name="copy_tooltip">رونوشت</string>

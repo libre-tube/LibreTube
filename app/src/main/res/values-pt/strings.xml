@@ -446,8 +446,6 @@
     <string name="add_to_group">Adicionar ao grupo</string>
     <string name="uptime">%.2f%% tempo de atividade</string>
     <string name="grid_landscape">Colunas da grelha (horizontal)</string>
-    <string name="rich_caption_rendering">Legendas melhoradas</string>
-    <string name="rich_caption_rendering_summary">Processar legendas para uma experiência melhorada e personalizada</string>
     <string name="copy_tooltip">Copiar</string>
     <string name="change_instance">Alterar instância</string>
     <string name="suggest_change_instance">O carregamento está a demorar mais do que o habitual. Considere alterar a instância</string>

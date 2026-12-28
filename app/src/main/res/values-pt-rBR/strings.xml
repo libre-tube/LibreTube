@@ -444,8 +444,6 @@
     <string name="finished">Finalizado</string>
     <string name="no_segments_found">Ainda não há segmentos para este vídeo.</string>
     <string name="add_to_group">Adicionar ao grupo</string>
-    <string name="rich_caption_rendering">Legendas melhoradas</string>
-    <string name="rich_caption_rendering_summary">Processar legendas para um experiência melhorada e personalizada</string>
     <string name="uptime">%.2f%% em atividade</string>
     <string name="grid_landscape">Colunas da grade (modo horizontal)</string>
     <string name="copy_tooltip">Copiar</string>

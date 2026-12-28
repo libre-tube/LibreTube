@@ -429,8 +429,6 @@
     <string name="tooltip_unlocked">Deblochează playerul</string>
     <string name="tooltip_sponsorblock">Comută SponsorBlock</string>
     <string name="tooltip_options">Opțiuni</string>
-    <string name="rich_caption_rendering">Afișare avansată a subtitrărilor</string>
-    <string name="rich_caption_rendering_summary">Afișează subtitrări web pentru o experiență mai bogată și mai personalizată</string>
     <string name="downvote">Jos</string>
     <string name="tooltip_reverse">Inversare</string>
     <string name="copy_tooltip">Copiază</string>

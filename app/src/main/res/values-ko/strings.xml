@@ -460,8 +460,6 @@
     <string name="tooltip_options">옵션</string>
     <string name="tooltip_minimize">최소화</string>
     <string name="import_temp_playlist_summary">\'%1$s\'라는 이름의 재생 목록을 새로 만드시겠습니까? 재생 목록에 %2$d 동영상이 포함됩니다.</string>
-    <string name="rich_caption_rendering_summary">더욱 풍부하고 맞춤화된 경험을 위한 웹 자막 렌더링</string>
-    <string name="rich_caption_rendering">풍부한 자막 렌더링</string>
     <string name="uptime">실행시간 %.2f%%</string>
     <string name="tooltip_filter">필터</string>
     <string name="shorts_notifications">Shorts 알림</string>

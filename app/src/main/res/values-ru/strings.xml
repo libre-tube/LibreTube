@@ -447,8 +447,6 @@
     <string name="add_to_group">Добавить в группу</string>
     <string name="uptime">%.2f%% доступность</string>
     <string name="grid_landscape">Колонки сетки (альбомная ориентация)</string>
-    <string name="rich_caption_rendering">Продвинутые субтитры</string>
-    <string name="rich_caption_rendering_summary">Отрисовывать субтитры веб-движком для поддержки расширенных возможностей и настроек</string>
     <string name="copy_tooltip">Копировать</string>
     <string name="change_instance">Сменить сервер</string>
     <string name="suggest_change_instance">Загрузка занимает дольше нормального. Возможно, стоит сменить сервер</string>

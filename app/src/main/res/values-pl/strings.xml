@@ -451,8 +451,6 @@
     <string name="enqueueing_playlist_download">Przygotowywanie nagrań do pobrania z playlisty %1$s</string>
     <string name="change">Zmień</string>
     <string name="grid_landscape">Kolumny siatki (poziomo)</string>
-    <string name="rich_caption_rendering">Bogate renderowanie napisów</string>
-    <string name="rich_caption_rendering_summary">Wyświetlaj napisy dla wspanialszego i dostosowanego do swoich potrzeb doświadczenia</string>
     <string name="copy_tooltip">Kopiuj</string>
     <string name="also_clear_watch_positions">Automatycznie wyczyść pozycje oglądania</string>
     <string name="uptime">%.2f%% czas pracy</string>

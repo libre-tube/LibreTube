@@ -440,8 +440,6 @@
     <string name="time_in_minutes">Idő percben</string>
     <string name="invalid_input">Érvénytelen bemenet</string>
     <string name="disable_sleep_timer">Elalvási időzítő kikapcsolása</string>
-    <string name="rich_caption_rendering">Gazdag felirat megjelenítése</string>
-    <string name="rich_caption_rendering_summary">Webes feliratok megjelenítése a részletesebb és testreszabhatóbb élmény érdekében</string>
     <string name="uptime">%.2f%% elérhetőség</string>
     <string name="start_sleep_timer">Elalvási időzítő indítása</string>
     <string name="grid_landscape">Rács oszlopok (fekvő)</string>

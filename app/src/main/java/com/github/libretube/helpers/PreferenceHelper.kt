@@ -181,6 +181,9 @@ object PreferenceHelper {
         PreferenceMigration(12, 13) {
             remove("selected_share_host")
             remove("unlimited_search_history")
+        },
+        PreferenceMigration(13, 14) {
+            remove("rich_caption_rendering")
         }
     )
 

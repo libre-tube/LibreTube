@@ -329,7 +329,6 @@
     <string name="unsupported_file_format">Nepodporovaný formát súboru: %1$s</string>
     <string name="tooltip_create_playlist">Vytvorenie zoznamu skladieb</string>
     <string name="group_name_error_empty">Vložte názov</string>
-    <string name="rich_caption_rendering_summary">Vykreslí webové titulky pre lepší a prispôsobený zážitok</string>
     <string name="player_channel_name">Služba prehrávača</string>
     <string name="tooltip_repeat">Opakovanie</string>
     <string name="category_highlight_summary">Môže to byť inzerovaný titul, miniatúra alebo najzaujímavejšia časť videa. Môžete na ňu prejsť ťuknutím v sekcii kapitol</string>
@@ -343,7 +342,6 @@
     <string name="autoplay_countdown">Odpočítavanie automatického prehrávania</string>
     <string name="autoplay_countdown_summary">Zobrazí 5s odpočítavanie pred automatickým prehrávaním ďalšieho videa</string>
     <string name="uptime">Čas prevádzky %.2f%%</string>
-    <string name="rich_caption_rendering">Lepšie vykreslenie titulkov</string>
     <string name="channel_groups">Skupiny kanálov</string>
     <string name="double_tap_seek_summary">Ťuknutím dvakrát naľavo alebo napravo posuniete pozíciu prehrávača dozadu alebo dopredu</string>
     <string name="alternative_pip_controls_summary">V PiP zobrazí iba zvuk a ovládače preskočenia namiesto prvkov posunu dopredu a dozadu</string>

@@ -182,8 +182,6 @@
     <string name="watch_positions_title">จดจำตำแหน่งวิดีโอ</string>
     <string name="reset_watch_positions">รีเซ็ต</string>
     <string name="system_caption_style">รูปแบบระบบคำบรรยาย</string>
-    <string name="rich_caption_rendering">แสดงคำบรรยายพิเศษ</string>
-    <string name="rich_caption_rendering_summary">แสดงคำบรรยายที่สวยขึ้นและปรับแต่งให้เข้ากัน</string>
     <string name="captions">คำบรรยายภาพ</string>
     <string name="none">ไม่มี</string>
     <string name="general">ทั่วไป</string>
