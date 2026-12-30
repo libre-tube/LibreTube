@@ -223,7 +223,7 @@ class SabrClient private constructor(
      *
      * This cookie needs to be passed to subsequent requests.
      */
-    private var playbackCookie: PlaybackCookie? = null
+    private var playbackCookie: ByteString? = null
 
     /**
      * Back off time until the server accepts the next request in milliseconds.
@@ -397,7 +397,7 @@ class SabrClient private constructor(
             .setDrcEnabled(audioFormat?.stream?.isDrc ?: false || xtags?.isDrcAudio() ?: false)
             .setEnableVoiceBoost(xtags?.isVoiceBoosted() ?: false)
             .setClientViewportIsFlexible(false)
-            .setBandwidthEstimate(bandwidthEstimator.bitrateEstimate)
+            .setBandwidthEstimateBytesPerSec(bandwidthEstimator.bitrateEstimate)
             .setStickyResolution(max(videoFormat?.stream?.height ?: 0, 360))
             .setClientViewportHeight(max(videoFormat?.stream?.height ?: 0, 360))
             .setClientViewportWidth(max(videoFormat?.stream?.width ?: 0, 640))
@@ -406,12 +406,11 @@ class SabrClient private constructor(
             .build()
 
         val playbackRequest = VideoPlaybackAbrRequest.newBuilder().setClientAbrState(clientState)
-            .setPlayerTimeMs(playerTimeMs)
             .setVideoPlaybackUstreamerConfig(ustreamerConfig)
-            .addAllPreferredAudioFormatIds(listOfNotNull(audioFormat?.formatId()))
-            .addAllPreferredVideoFormatIds(listOfNotNull(videoFormat?.formatId()))
-            .addAllSelectedFormatIds(initializedFormats.values.map { it.id }.toList())
+            .addAllSelectedAudioFormatIds( listOfNotNull(audioFormat?.formatId()))
+            .addAllSelectedVideoFormatIds(listOfNotNull(videoFormat?.formatId()))
             .addAllBufferedRanges(initializedFormats.values.flatMap { it.buildBufferedRanges() })
+            .addAllInitializationFormatIds(initializedFormats.values.map { it.id }.toList())
             .setStreamerContext(
                 StreamerContext.newBuilder()
                     .setPoToken(poToken ?: ByteString.empty())
@@ -428,7 +427,7 @@ class SabrClient private constructor(
                     .addAllSabrContexts(activeSabrContexts.mapNotNull { sabrContexts[it] })
                     .addAllUnsentSabrContexts(
                         sabrContexts.keys.filter { it !in activeSabrContexts })
-                    .setPlaybackCookie(playbackCookie?.toByteString() ?: ByteString.empty())
+                    .setPlaybackCookie(playbackCookie ?: ByteString.empty())
                     .build()
             )
             .build()
@@ -463,7 +462,7 @@ class SabrClient private constructor(
                 val header = MediaHeader.parseFrom(part.data)
                 val videoId = header.videoId
                 val headerId = header.headerId
-                val sequenceNumber = header.sequenceNumber
+                val sequenceNumber = header.segmentNum.toLong()
                 val duration = if (header.hasDurationMs()) header.durationMs else {
                     ((header.timeRange.durationTicks.toDouble() / header.timeRange.timescale.toDouble()) * 1000).toLong()
                 }
@@ -506,11 +505,11 @@ class SabrClient private constructor(
                 val segment = partialSegments.remove(headerId) ?: return
                 Log.v(TAG, "processPart: Dequeuing partial segment $headerId")
 
-                val segmentLength = segment.length()
-                if (segmentLength != segment.header.contentLength.toInt()) {
+                val segmentLength = segment.length().toLong()
+                if (segmentLength != segment.header.segmentLengthBytes) {
                     Log.w(
                         TAG,
-                        "processPart: Content length mismatch for segment $headerId: expected ${segment.header.contentLength}, got $segmentLength"
+                        "processPart: Content length mismatch for segment $headerId: expected ${segment.header.segmentLengthBytes}, got $segmentLength"
                     )
                     throw Exception("Content length mismatch")
                 }
@@ -518,7 +517,7 @@ class SabrClient private constructor(
                 val format = initializedFormats[segment.header.itag]!!
                 format.downloadedSegments[segment.sequenceNumber] = segment
 
-                if (segment.header.isInitSeg) {
+                if (segment.header.isInitializationSegment) {
                     format.initSegment = segment
                 }
             }
@@ -531,11 +530,7 @@ class SabrClient private constructor(
 
             UMPPartId.FORMAT_INITIALIZATION_METADATA -> {
                 val metadata = FormatInitializationMetadata.parseFrom(part.data)
-
-                val duration = metadata.endTimeMs
-                val endSegmentNumber = metadata.endSegmentNumber
-                val formatId = metadata.formatId
-                val itag = formatId.itag
+                val itag = metadata.formatId.itag
 
                 if (initializedFormats.containsKey(itag)) {
                     Log.w(TAG, "processPart: Skipping already initialized format `$itag`")
@@ -543,9 +538,9 @@ class SabrClient private constructor(
                 }
 
                 val format = InitializedFormat(
-                    id = formatId,
-                    endSegmentNumber = endSegmentNumber,
-                    duration = duration
+                    id = metadata.formatId,
+                    endSegmentNumber = metadata.endSegmentNum,
+                    duration = metadata.endTimeMs
                 )
                 initializedFormats[itag] = format
             }

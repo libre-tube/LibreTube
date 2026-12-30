@@ -4,7 +4,12 @@ package video_streaming;
 message MediaCapabilities {
   repeated VideoFormatCapability video_format_capabilities = 1;
   repeated AudioFormatCapability audio_format_capabilities = 2;
+  optional PerPlaybackAttributes per_playback_attributes = 4;
   optional int32 hdr_mode_bitmask = 5;
+
+  message PerPlaybackAttributes {
+    repeated int32 itag_denylist = 1;
+  }
 
   message VideoFormatCapability {
     enum VideoCodec {
@@ -20,7 +25,6 @@ message MediaCapabilities {
       H265 = 9;
       FLV1 = 10;
     }
-
     optional int32 video_codec = 1;
     optional bool efficient = 2;
     optional int32 max_height = 3;

@@ -6,17 +6,11 @@ import "video_streaming/time_range.proto";
 
 message BufferedRange {
   message UnknownMessage1 {
-    message UnknownInnerMessage {
+    message AdInfo {
       optional string video_id = 1;
       optional uint64 lmt = 2;
     }
-    repeated UnknownInnerMessage field1 = 1;
-  }
-
-  message UnknownMessage2 {
-    optional int32 field1 = 1;
-    optional int32 field2 = 2;
-    optional int32 field3 = 3;
+    repeated AdInfo ad_info = 1;
   }
 
   required .misc.FormatId format_id = 1;
@@ -26,6 +20,6 @@ message BufferedRange {
   required int32 end_segment_index = 5;
   optional TimeRange time_range = 6;
   optional UnknownMessage1 field9 = 9;
-  optional UnknownMessage2 field11 = 11;
-  optional UnknownMessage2 field12 = 12;
+  optional TimeRange field11 = 11;
+  optional TimeRange field12 = 12;
 }
