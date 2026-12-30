@@ -380,7 +380,7 @@ class SabrClient private constructor(
                         VideoCodec.entries.filter { it != VideoCodec.UNKNOWN_CODEC }.map {
                             VideoFormatCapability.newBuilder()
                                 .setVideoCodec(it.number)
-                                .setIs10BitSupported(true)
+                                .setIs10BitSupported(enableHdr)
                                 .setEfficient(true)
                                 .build()
                         }
