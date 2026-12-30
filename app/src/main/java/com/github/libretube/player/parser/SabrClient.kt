@@ -402,7 +402,7 @@ class SabrClient private constructor(
             .setClientViewportHeight(max(videoFormat?.stream?.height ?: 0, 360))
             .setClientViewportWidth(max(videoFormat?.stream?.width ?: 0, 640))
             .setLastManualSelectedResolution(max(videoFormat?.stream?.height ?: 0, 360))
-            .setVisibility(1)
+            .setVisibility(2) // 2 means fullscreen
             .build()
 
         val playbackRequest = VideoPlaybackAbrRequest.newBuilder().setClientAbrState(clientState)
