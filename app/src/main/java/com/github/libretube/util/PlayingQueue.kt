@@ -39,6 +39,12 @@ object PlayingQueue {
             PlayerHelper.repeatMode = value
         }
 
+    private inline fun <R> modifyQueue(block: () -> R): R = synchronized(queue) {
+        block()
+    }.also {
+        updateAutoPlayVisibility()
+    }
+
     /** Updates the visibility of the [autoPlayVisible] state flow */
     private fun updateAutoPlayVisibility() {
         _autoPlayVisible.value = !hasNext()
@@ -65,34 +71,28 @@ object PlayingQueue {
      */
     fun clearAfterCurrent() {
         clearJobs()
-        synchronized(queue) {
+        modifyQueue {
             val newQueue = queue.filterIndexed { index, item -> index <= currentIndex() }
             setStreams(newQueue)
-
-            updateAutoPlayVisibility()
         }
     }
 
     /**
      * @param skipExisting Whether to skip the [streamItem] if it's already part of the queue
      */
-    fun add(vararg streamItem: StreamItem, skipExisting: Boolean = false) = synchronized(queue) {
+    fun add(vararg streamItem: StreamItem, skipExisting: Boolean = false) = modifyQueue {
         for (stream in streamItem) {
             if ((skipExisting && contains(stream)) || stream.title.isNullOrBlank()) continue
 
             queue.remove(stream)
             queue.add(stream)
-
-            updateAutoPlayVisibility()
         }
     }
 
-    fun addAsNext(streamItem: StreamItem) = synchronized(queue) {
+    fun addAsNext(streamItem: StreamItem) = modifyQueue {
         if (currentStream == streamItem) return
         if (queue.contains(streamItem)) queue.remove(streamItem)
         queue.add(currentIndex() + 1, streamItem)
-
-        updateAutoPlayVisibility()
     }
 
     // return the next item, or if repeating enabled and no video left, the first one of the queue
@@ -119,12 +119,10 @@ object PlayingQueue {
 
     fun hasNext() = getNext() != null
 
-    fun updateCurrent(streamItem: StreamItem) = synchronized(queue) {
+    fun updateCurrent(streamItem: StreamItem) = modifyQueue {
         currentStream = streamItem
 
         if (!contains(streamItem)) add(streamItem)
-
-        updateAutoPlayVisibility()
     }
 
     fun isNotEmpty() = queue.isNotEmpty()
@@ -148,22 +146,19 @@ object PlayingQueue {
     // only returns a copy of the queue, no write access
     fun getStreams() = queue.toList()
 
-    fun setStreams(streams: List<StreamItem>) = synchronized(queue) {
+    fun setStreams(streams: List<StreamItem>) = modifyQueue {
         queue.clear()
 
         queue.addAll(streams)
-        updateAutoPlayVisibility()
     }
 
-    fun remove(index: Int) = synchronized(queue) {
+    fun remove(index: Int) = modifyQueue {
         queue.removeAt(index)
-        updateAutoPlayVisibility()
-        return@synchronized
+        return@modifyQueue
     }
 
-    fun move(from: Int, to: Int) = synchronized(queue) {
+    fun move(from: Int, to: Int) = modifyQueue {
         queue.move(from, to)
-        updateAutoPlayVisibility()
     }
 
     /**
