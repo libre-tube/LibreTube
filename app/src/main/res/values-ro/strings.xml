@@ -523,7 +523,7 @@
     <string name="trailers">Trailere</string>
     <string name="music">Muzică</string>
     <string name="include_timestamp_in_filename">Include data și ora în numele fișierului</string>
-    <string name="did_you_mean">Ai vrut să spui:</string>
+    <string name="did_you_mean">V-ați referit la:</string>
     <string name="showing_results_for">Se afișează rezultate pentru:</string>
     <string name="sort_channel">Numele canalului</string>
     <string name="sort_size">Mărime</string>
