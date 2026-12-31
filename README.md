@@ -63,7 +63,7 @@ If you have questions or need help, please make sure to read the [FAQ](https://l
 
 <h2 align="left">
 <sub>
-<img  src="assets/readme/phone.svg"
+<img  src="assets/readme/gallery.svg"
       height="30"
       width="30">
 </sub>
@@ -106,7 +106,7 @@ Features
 
 <h2 align="left">
 <sub>
-<img  src="assets/readme/community.svg"
+<img  src="assets/readme/contribute.svg"
       height="30"
       width="30">
 </sub>
@@ -147,7 +147,7 @@ Translations
 
 <h2 align="left">
 <sub>
-<img  src="assets/readme/ltvnp.svg"
+<img  src="assets/readme/compare.svg"
       height="30"
       width="30">
 </sub>
