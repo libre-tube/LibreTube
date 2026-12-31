@@ -173,6 +173,7 @@ LibreTube aims to protect the privacy of its users. [Our Privacy Policy](/PRIVAC
 </sub>
 License
 </h2>
+
 [![GNU GPLv3 Image](https://www.gnu.org/graphics/gplv3-127x51.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
 
 LibreTube is [Free Software](https://en.wikipedia.org/wiki/Free_software): You can use, study, share and modify it at your will. The app can be redistributed and/or modified under the terms of the
