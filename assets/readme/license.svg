@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg
-   viewBox="0 0 72 72"
-   width="72"
-   height="72"
+   viewBox="0 0 61.920059 59.039917"
+   width="61.920059"
+   height="59.039917"
    color="currentColor"
    fill="none"
    stroke="currentColor"
@@ -28,27 +28,13 @@
          stop-color="#FF5A8B"
          id="stop3" /></linearGradient><linearGradient
        xlink:href="#paint0_linear_701_2"
-       id="linearGradient5-2"
+       id="linearGradient28"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(2.88,0,0,2.88,-3.6000099,-5.0399999)"
        x1="1.25"
        y1="11.999986"
        x2="22.75"
-       y2="11.999986"
-       gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(2,0,0,2,1123.3195,321)" /><linearGradient
-       xlink:href="#paint0_linear_701_2"
-       id="linearGradient238"
-       x1="1111.3196"
-       y1="345"
-       x2="1183.3196"
-       y2="345"
-       gradientUnits="userSpaceOnUse" /></defs><g
-     id="g254"
-     transform="matrix(0.96,0,0,0.96,-1065.4268,-295.2)"><circle
-       style="fill:#161316;fill-opacity:1;stroke:url(#linearGradient238);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:fill markers stroke"
-       id="path20-003"
-       cx="1147.3196"
-       cy="345"
-       r="36" /><path
-       d="m 1147.3195,338 c -4.4183,0 -8,3.5818 -8,8 0,2.759 1.3968,5.192 3.5218,6.63 l -4.25,11.37 c -6.6724,-3.2414 -11.2718,-10.0836 -11.2718,-18 0,-11.0457 8.9543,-20 20,-20 11.0456,0 20,8.9543 20,20 0,7.9164 -4.5994,14.7586 -11.2718,18 l -4.25,-11.37 c 2.125,-1.438 3.5218,-3.871 3.5218,-6.63 0,-4.4182 -3.5818,-8 -8,-8 z"
-       id="path1-91"
-       style="fill:none;stroke:url(#linearGradient5-2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round" /></g></svg>
+       y2="11.999986" /></defs><path
+     d="m 30.96,19.44 c -6.3624,0 -11.52,5.1578 -11.52,11.52 0,3.97296 2.01135,7.47648 5.07135,9.5472 l -6.12,16.3728 C 8.7831001,52.21239 2.1600001,42.35961 2.1600001,30.96 2.1600001,15.0542 15.05415,2.1600001 30.96,2.1600001 c 15.90576,0 28.80006,12.8941999 28.80006,28.7999999 0,11.39961 -6.6231,21.25239 -16.2313,25.92 l -6.12,-16.3728 c 3.06,-2.07072 5.0713,-5.57424 5.0713,-9.5472 0,-6.3622 -5.1577,-11.52 -11.52006,-11.52 z"
+     id="path1-91-8"
+     style="fill:none;stroke:url(#linearGradient28);stroke-width:4.32;stroke-linecap:round;stroke-linejoin:round" /></svg>
