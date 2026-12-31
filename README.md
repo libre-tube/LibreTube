@@ -11,7 +11,7 @@
 </div>
 
 > **Note** <br>
-> We don'tfffff accept feature or bug requests on these platforms. Kindly submit requests only on GitHub.
+> We don't accept feature or bug requests on these platforms. Kindly submit requests only on GitHub.
 
 </div><div align="center" style="width:100%; display:flex; justify-content:space-between;">
 
@@ -126,7 +126,12 @@ Donations can be made at:
 Contributions in any form are welcome!
 
 <h2 align="left">
-📝 Translations
+<sub>
+<img  src="assets/readme/translate.svg"
+      height="30"
+      width="30">
+</sub>
+Translations
 </h2>
 
 <a href="https://hosted.weblate.org/projects/libretube/#languages">
@@ -160,7 +165,14 @@ Privacy Policy and Disclaimer
 
 LibreTube aims to protect the privacy of its users. [Our Privacy Policy](/PRIVACY_POLICY.md) gives detailed information on which data the app stores in order to work, how it is being used, and how the project protects your personal information. It is recommended to read the privacy policy of LibreTube as well as the privacy policy of the instance you have chosen inside the app.
 
-## License
+<h2 align="left">
+<sub>
+<img  src="assets/readme/license.svg"
+      height="30"
+      width="30">
+</sub>
+License
+</h2>
 [![GNU GPLv3 Image](https://www.gnu.org/graphics/gplv3-127x51.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
 
 LibreTube is [Free Software](https://en.wikipedia.org/wiki/Free_software): You can use, study, share and modify it at your will. The app can be redistributed and/or modified under the terms of the
