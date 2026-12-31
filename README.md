@@ -26,7 +26,14 @@
 > Nightly builds include features/fixes before the official release. Therefore, they are generally less stable than normal releases. Use nightly builds at your own risk.
 
 <details>
-  <summary>📜️ Credits</summary>
+  <summary>
+    <sub>
+      <img  src="assets/readme/credits.svg"
+      height="20"
+      width="20">
+    </sub>
+    Credits
+  </summary>
 
 <sub>Readme Design and Banners by [XelXen](https://github.com/XelXen)</sub> <br>
 <sub>Readme Screenshots by [ARBoyGo](https://github.com/ARBoyGo)</sub> <br>
