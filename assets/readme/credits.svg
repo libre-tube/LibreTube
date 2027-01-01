@@ -1,79 +1,16 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
-   viewBox="0 0 56.160461 61.920074"
-   width="56.160461"
-   height="61.920074"
-   color="currentColor"
-   fill="none"
-   stroke="currentColor"
-   stroke-width="1.5"
-   stroke-linecap="round"
-   version="1.1"
-   id="svg3"
-   xml:space="preserve"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"><defs
-     id="defs3"><linearGradient
-       id="paint0_linear_701_2"
-       x1="8.0024405"
-       y1="22.5151"
-       x2="24.8556"
-       y2="17.8722"
-       gradientUnits="userSpaceOnUse"
-       gradientTransform="translate(-2.1603774,81.411321)"><stop
-         stop-color="#FFD1A7"
-         id="stop2" /><stop
-         offset="1"
-         stop-color="#FF5A8B"
-         id="stop3" /></linearGradient><linearGradient
-       xlink:href="#paint0_linear_701_2"
-       id="linearGradient46"
-       x1="2.2498715"
-       y1="11.999988"
-       x2="21.750025"
-       y2="11.999988"
-       gradientUnits="userSpaceOnUse" /><linearGradient
-       xlink:href="#paint0_linear_701_2"
-       id="linearGradient51"
-       gradientUnits="userSpaceOnUse"
-       x1="2.2498715"
-       y1="11.999988"
-       x2="21.750025"
-       y2="11.999988" /><linearGradient
-       xlink:href="#paint0_linear_701_2"
-       id="linearGradient52"
-       gradientUnits="userSpaceOnUse"
-       x1="2.2498715"
-       y1="11.999988"
-       x2="21.750025"
-       y2="11.999988" /><linearGradient
-       xlink:href="#paint0_linear_701_2"
-       id="linearGradient53"
-       gradientUnits="userSpaceOnUse"
-       x1="2.2498715"
-       y1="11.999988"
-       x2="21.750025"
-       y2="11.999988" /><linearGradient
-       xlink:href="#paint0_linear_701_2"
-       id="linearGradient54"
-       gradientUnits="userSpaceOnUse"
-       x1="2.2498715"
-       y1="11.999988"
-       x2="21.750025"
-       y2="11.999988" /></defs><g
-     style="color:currentColor;fill:none;stroke:url(#linearGradient46);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"
-     id="g44"
-     transform="matrix(2.88,0,0,2.88,-6.4796284,-3.5999276)"><path
-       d="m 11,6.00781 h 6"
-       id="path1-34"
-       style="stroke:url(#linearGradient51)" /><path
-       d="m 11,10 h 6"
-       id="path2-46"
-       style="stroke:url(#linearGradient52)" /><path
-       d="m 11,14 h 3"
-       id="path3-06"
-       style="stroke:url(#linearGradient53)" /><path
-       d="m 19,22 c 1.1046,0 2,-0.8954 2,-2 V 8 C 21,5.17157 21,3.75736 20.1213,2.87868 19.2426,2 17.8284,2 15,2 H 13 C 10.1716,2 8.75736,2 7.87868,2.87868 7,3.75736 7,5.17157 7,8 v 10 m 12,4 c -1.1046,0 -2,-0.8954 -2,-2 0,-0.9428 0,-1.4142 -0.2929,-1.7071 C 16.4142,18 15.9428,18 15,18 H 7 m 12,4 H 5 C 3.89543,22 3,21.1046 3,20 3,19.0572 3,18.5858 3.29289,18.2929 3.58579,18 4.05719,18 5,18 h 2"
-       id="path4-618"
-       style="stroke:url(#linearGradient54)" /></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24" height="24" color="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" version="1.1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <linearGradient id="linearGradient6" x1="1.248" x2="22.751" y1="12" y2="12" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#ffd1a7" offset="0"/>
+   <stop stop-color="#ff5a8b" offset="1"/>
+  </linearGradient>
+ </defs>
+ <g stroke="url(#linearGradient6)">
+  <path d="M6 9H4.57143C3.56905 9 3.06786 9 2.70195 8.77009C2.51115 8.6502 2.3498 8.48885 2.22991 8.29805C2 7.93214 2 7.43095 2 6.42857V5C2 3.89543 2.89543 3 4 3C5.10457 3 6 3.89543 6 5V9Z"/>
+  <path d="m6 9v10c0 1.1046 0.89543 2 2 2m0 0h11.143c0.7979 0 1.1969 0 1.5177-0.1122 0.5745-0.2011 1.0261-0.6527 1.2272-1.2272 0.1122-0.3208 0.1122-0.7198 0.1122-1.5177 0-0.5985 0-0.8978-0.0842-1.1383-0.1507-0.4309-0.4895-0.7697-0.9204-0.9204-0.2405-0.0842-0.5398-0.0842-1.1383-0.0842h-6.8571c-1.4142 0-2.1213 0-2.5607 0.4393-0.4393 0.4394-0.4393 1.1465-0.4393 2.5607 0 1.1046-0.89543 2-2 2z"/>
+  <path d="M4 3H14C16.357 3 17.5355 3 18.2678 3.73223C19 4.46447 19 5.64298 19 8V16"/>
+  <path d="m10 7h5"/>
+  <path d="m10 11h3"/>
+ </g>
+</svg>
