@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24" height="24" color="currentColor" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" version="1.1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <linearGradient id="linearGradient6" x1="1.248" x2="22.751" y1="12" y2="12" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#ffd1a7" offset="0"/>
+   <stop stop-color="#ff5a8b" offset="1"/>
+  </linearGradient>
+ </defs>
+ <g stroke="url(#linearGradient6)">
+  <path d="M6 9H4.57143C3.56905 9 3.06786 9 2.70195 8.77009C2.51115 8.6502 2.3498 8.48885 2.22991 8.29805C2 7.93214 2 7.43095 2 6.42857V5C2 3.89543 2.89543 3 4 3C5.10457 3 6 3.89543 6 5V9Z"/>
+  <path d="m6 9v10c0 1.1046 0.89543 2 2 2m0 0h11.143c0.7979 0 1.1969 0 1.5177-0.1122 0.5745-0.2011 1.0261-0.6527 1.2272-1.2272 0.1122-0.3208 0.1122-0.7198 0.1122-1.5177 0-0.5985 0-0.8978-0.0842-1.1383-0.1507-0.4309-0.4895-0.7697-0.9204-0.9204-0.2405-0.0842-0.5398-0.0842-1.1383-0.0842h-6.8571c-1.4142 0-2.1213 0-2.5607 0.4393-0.4393 0.4394-0.4393 1.1465-0.4393 2.5607 0 1.1046-0.89543 2-2 2z"/>
+  <path d="M4 3H14C16.357 3 17.5355 3 18.2678 3.73223C19 4.46447 19 5.64298 19 8V16"/>
+  <path d="m10 7h5"/>
+  <path d="m10 11h3"/>
+ </g>
+</svg>

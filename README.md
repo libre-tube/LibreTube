@@ -26,11 +26,18 @@
 > Nightly builds include features/fixes before the official release. Therefore, they are generally less stable than normal releases. Use nightly builds at your own risk.
 
 <details>
-  <summary>📜️ Credits</summary>
+  <summary>
+    <sub>
+      <img  src="assets/readme/credits.svg"
+      height="20"
+      width="20">
+    </sub>
+    Credits
+  </summary>
 
 <sub>Readme Design and Banners by [XelXen](https://github.com/XelXen)</sub> <br>
 <sub>Readme Screenshots by [ARBoyGo](https://github.com/ARBoyGo)</sub> <br>
-<sub>Readme Emoji is from [openmoji](https://openmoji.org)</sub>
+<sub>Readme Emoji is from [Hugeicons](https://hugeicons.com)</sub>
 
   <summary>Icons</summary>
 
@@ -56,7 +63,7 @@ If you have questions or need help, please make sure to read the [FAQ](https://l
 
 <h2 align="left">
 <sub>
-<img  src="assets/readme/phone.svg"
+<img  src="assets/readme/gallery.svg"
       height="30"
       width="30">
 </sub>
@@ -99,7 +106,7 @@ Features
 
 <h2 align="left">
 <sub>
-<img  src="assets/readme/community.svg"
+<img  src="assets/readme/contribute.svg"
       height="30"
       width="30">
 </sub>
@@ -126,7 +133,12 @@ Donations can be made at:
 Contributions in any form are welcome!
 
 <h2 align="left">
-📝 Translations
+<sub>
+<img  src="assets/readme/translate.svg"
+      height="30"
+      width="30">
+</sub>
+Translations
 </h2>
 
 <a href="https://hosted.weblate.org/projects/libretube/#languages">
@@ -135,7 +147,7 @@ Contributions in any form are welcome!
 
 <h2 align="left">
 <sub>
-<img  src="assets/readme/ltvnp.svg"
+<img  src="assets/readme/compare.svg"
       height="30"
       width="30">
 </sub>
@@ -160,7 +172,15 @@ Privacy Policy and Disclaimer
 
 LibreTube aims to protect the privacy of its users. [Our Privacy Policy](/PRIVACY_POLICY.md) gives detailed information on which data the app stores in order to work, how it is being used, and how the project protects your personal information. It is recommended to read the privacy policy of LibreTube as well as the privacy policy of the instance you have chosen inside the app.
 
-## License
+<h2 align="left">
+<sub>
+<img  src="assets/readme/license.svg"
+      height="30"
+      width="30">
+</sub>
+License
+</h2>
+
 [![GNU GPLv3 Image](https://www.gnu.org/graphics/gplv3-127x51.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
 
 LibreTube is [Free Software](https://en.wikipedia.org/wiki/Free_software): You can use, study, share and modify it at your will. The app can be redistributed and/or modified under the terms of the
