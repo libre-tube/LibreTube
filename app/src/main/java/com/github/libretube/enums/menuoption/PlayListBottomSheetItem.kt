@@ -5,7 +5,6 @@ import androidx.annotation.StringRes
 import com.github.libretube.R
 import com.github.libretube.obj.bottomsheetitem.BottomSheetItem
 import com.github.libretube.obj.bottomsheetitem.BottomSheetItemTitle
-
 sealed class PlayListBottomSheetItem(
     @StringRes titleStringRes: Int,
     @DrawableRes drawableRes: Int,
