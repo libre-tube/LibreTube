@@ -14,7 +14,7 @@ message ClientAbrState {
   optional int64 client_bitrate_cap_bytes_per_sec = 20;
   optional int32 sticky_resolution = 21;
   optional bool client_viewport_is_flexible = 22;
-  optional int64 bandwidth_estimate = 23;
+  optional int64 bandwidth_estimate_bytes_per_sec = 23;
   optional .misc.AudioQuality min_audio_quality = 24;
   optional .misc.AudioQuality max_audio_quality = 25;
   optional .misc.VideoQualitySetting video_quality_setting = 26;
@@ -49,6 +49,11 @@ message ClientAbrState {
   optional int32 field67 = 67;
   optional int64 sabr_force_max_network_interruption_duration_ms = 68;
   optional string audio_track_id = 69;
+  optional bool enable_sabr_host_fallback = 71;
   optional bool enable_voice_boost = 76;
   optional .misc.PlaybackAuthorization playback_authorization = 79;
+  optional int32 unknown_field_80 = 80;
+  optional bool supports_change_type = 85;
+  optional bool unknown_field_86 = 86;
+
 }

@@ -1,0 +1,10 @@
+syntax = "proto2";
+package video_streaming;
+
+enum EnabledTrackTypesBitfield {
+  AUDIO_AND_VIDEO = 0;
+  AUDIO = 1;
+  VIDEO = 2;
+  SERVER_FORMAT_FILTER = 3;
+  AUDIO_VIDEO_AND_CAPTION = 7;
+}

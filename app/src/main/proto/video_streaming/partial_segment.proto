@@ -1,0 +1,14 @@
+syntax = "proto2";
+package video_streaming;
+
+import "misc/common.proto";
+import "video_streaming/time_range.proto";
+
+message PartialSegment {
+  optional .misc.FormatId format_id = 1;
+  optional uint64 lmt = 2;
+  optional int32 sequence_number = 3;
+  optional TimeRange time_range = 4;
+  optional int32 offset_from_start_of_segment = 5;
+  optional uint64 estimated_duration_ms = 6;
+}
