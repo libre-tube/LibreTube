@@ -31,7 +31,13 @@ object NavigationHelper {
 
         // navigating to channels is only supported in the main activity, not in the no internet activity
         val activity = ContextHelper.tryUnwrapActivity<MainActivity>(context) ?: return
-        activity.navController.navigate(NavDirections.openChannel(ChannelIdentifier.Id(channelUrlOrId.toID())))
+        activity.navController.navigate(
+            NavDirections.openChannel(
+                ChannelIdentifier.Id(
+                    channelUrlOrId.toID()
+                )
+            )
+        )
         try {
             // minimize player if currently expanded
             activity.runOnPlayerFragment {
@@ -93,13 +99,8 @@ object NavigationHelper {
             PlayingQueue.clearAfterCurrent()
             this.playNextVideo(playerData.videoId.toID())
 
-            if (!audioOnlyPlayerRequested && !audioOnlyMode) {
-                // switch to video only player
-                this.switchToVideoMode(playerData.videoId.toID())
-            } else {
-                // maximize player
-                this.binding.playerMotionLayout.transitionToStart()
-            }
+            // maximize player
+            this.binding.playerMotionLayout.transitionToStart()
 
             true
         }
@@ -110,7 +111,11 @@ object NavigationHelper {
             // its own!
             BackgroundHelper.playOnBackground(context, playerData)
 
-            openAudioPlayerFragment(context, offlinePlayer = playerData.isOffline, minimizeByDefault = true)
+            openAudioPlayerFragment(
+                context,
+                offlinePlayer = playerData.isOffline,
+                minimizeByDefault = true
+            )
         } else {
             openVideoPlayerFragment(
                 context,
