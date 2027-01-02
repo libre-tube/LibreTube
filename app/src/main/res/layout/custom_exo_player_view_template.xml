@@ -59,6 +59,13 @@
             android:background="@color/exo_black_opacity_60"
             android:alpha="0" />
 
+        <View
+            android:id="@+id/extra_dim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/black"
+            android:alpha="0" />
+
     </androidx.media3.ui.AspectRatioFrameLayout>
 
     <FrameLayout android:id="@id/exo_ad_overlay"

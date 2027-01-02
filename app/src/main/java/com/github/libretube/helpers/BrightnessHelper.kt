@@ -4,21 +4,34 @@ import android.app.Activity
 import android.view.WindowManager
 import kotlin.math.exp
 import kotlin.math.ln
+import kotlin.math.max
 
-class BrightnessHelper(activity: Activity) {
+class BrightnessHelper(
+    activity: Activity,
+    /* Dim amount in addition to screen brightness.
+    * 0 = don't dim at all, 1 = black screen
+     */
+    private val setExtraDim: (Float) -> Unit
+) {
     private val window = activity.window
 
     /**
      * Wrapper for the current screen brightness, linearly scaled between 0 and 1.
      */
-    var windowBrightness: Float
-        get() = gammaToLinear(window.attributes.screenBrightness)
+    var windowBrightness: Float = gammaToLinear(window.attributes.screenBrightness).coerceIn(0f, 1f)
         set(value) {
-            window.attributes = window.attributes.apply {
-                screenBrightness = linearToGamma(value).coerceIn(0.0f, 1.0f)
-            }
+            if (value.isNaN()) return
+
+            val brightness = linearToGamma((value - EXTRA_DIM_THRESHOLD) / (1 - EXTRA_DIM_THRESHOLD)).coerceIn(0f, 1f)
+            val extraDim = max(EXTRA_DIM_THRESHOLD - value, 0f) * (EXTRA_DIM_MAX / EXTRA_DIM_THRESHOLD)
+
+            // until EXTRA_DIM_THRESHOLD: change screen brightness
+            // after that: set extra dim amount until EXTRA_DIM_MAX
+            window.attributes = window.attributes.apply { screenBrightness = max(0f, brightness) }
+            setExtraDim(extraDim)
 
             savedWindowBrightness = value
+            field = value
         }
 
     /**
@@ -35,6 +48,7 @@ class BrightnessHelper(activity: Activity) {
         window.attributes = window.attributes.apply {
             screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
         }
+        setExtraDim(0f)
     }
 
     /**
@@ -70,5 +84,9 @@ class BrightnessHelper(activity: Activity) {
         private const val LINEAR_MAX = 100.0
         private const val LINEAR_OFFSET = 9.7
         private const val SCALING_FACTOR = 19.9
+
+        // constants for dimming the screen even more than the minimum screen brightness
+        private const val EXTRA_DIM_THRESHOLD = 0.1f
+        private const val EXTRA_DIM_MAX = 0.8f
     }
 }

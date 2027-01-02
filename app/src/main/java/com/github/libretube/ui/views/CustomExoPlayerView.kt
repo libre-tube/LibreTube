@@ -175,7 +175,9 @@ class CustomExoPlayerView(
     private var noFullscreenResolution: Int? = null
 
     init {
-        brightnessHelper = BrightnessHelper(activity)
+        brightnessHelper = BrightnessHelper(activity) {
+            backgroundBinding.extraDim.alpha = it
+        }
         playerGestureController = PlayerGestureController(activity, this)
         audioHelper = AudioHelper(context)
         fullscreenGestureAnimationController = FullscreenGestureAnimationController(
