@@ -99,24 +99,21 @@ class VideoOptionsBottomSheet : BaseBottomSheet() {
 
             VideoBottomSheetItem.MarkAsWatched -> {
                 withContext(Dispatchers.IO) {
-                    if (PlayerHelper.watchHistoryEnabled) {
-                        runCatching {
+                    val position = streamItem.duration?.takeIf { it > 0 }?.times(1000)
+                        ?: Long.MAX_VALUE
+                    val watchHistoryEntry = streamItem.toWatchHistoryEntry(position)
+
+                    runCatching {
+                        if (PlayerHelper.watchHistoryEnabled) {
                             UserDataRepositoryHelper.userDataRepository.addToWatchHistory(
-                                streamItem.toWatchHistoryEntry(
-                                    Long.MAX_VALUE
-                                )
+                                watchHistoryEntry
                             )
+                        } else {
+                            // only set watch position, not full watch history entry
+                            UserDataRepositoryHelper.userDataRepository
+                                .updateWatchHistoryEntry(watchHistoryEntry.metadata)
                         }
                     }
-
-                    val watchPosition = WatchHistoryEntryMetadata(
-                        videoId = videoId,
-                        addedDate = -1,
-                        finished = true,
-                        positionMillis = Long.MAX_VALUE
-                    )
-                    UserDataRepositoryHelper.userDataRepository
-                        .updateWatchHistoryEntry(watchPosition)
                 }
                 if (PreferenceHelper.getBoolean(PreferenceKeys.HIDE_WATCHED_FROM_FEED, false)) {
                     // get the host fragment containing the current fragment
